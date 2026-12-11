@@ -11,6 +11,8 @@ Semua datamu ada di **project Supabase milikmu sendiri**, bukan di server orang 
 
 Gratis dan terbuka (lisensi MIT).
 
+**[Coba demo](https://demo-lamarin.vixelcreative.codes)** (tanpa daftar, hanya bisa dilihat) · **[Situs](https://lamarin.vixelcreative.codes)**
+
 <table>
   <tr>
     <td width="25%" valign="top"><img src="panduan/gambar/beranda.png" alt="Beranda: jumlah lamaran aktif, sebaran per tahap, perlu follow-up, dan jadwal terdekat"></td>

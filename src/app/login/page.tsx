@@ -1,6 +1,8 @@
 import { BrandMark } from "@/components/brand";
 import { GoogleButton } from "./google-button";
 import { LoginForm } from "./login-form";
+import { DemoButton } from "./demo-button";
+import { isDemoDeploy } from "@/lib/demo";
 
 const ERRORS: Record<string, string> = {
   email: "Email atau akun Google ini tidak diizinkan masuk.",
@@ -25,6 +27,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p role="alert" className="rounded-2xl bg-destructive/15 px-4 py-3 text-center text-[13px] text-destructive">
             {ERRORS[error] ?? "Login gagal. Coba lagi."}
           </p>
+        ) : null}
+        {isDemoDeploy ? (
+          <>
+            <DemoButton />
+            <p className="text-center text-[12px] text-muted-foreground">Data contoh fiktif. Kamu bisa melihat-lihat, tapi tidak bisa mengubah apa pun.</p>
+            <div className="flex items-center gap-3 pt-2 text-[12px] text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
+              atau masuk ke akunmu
+              <span className="h-px flex-1 bg-border" />
+            </div>
+          </>
         ) : null}
         <GoogleButton />
         <div className="flex items-center gap-3 text-[12px] text-muted-foreground">

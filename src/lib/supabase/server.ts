@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { bacaSaja, isDemoUser } from "@/lib/demo";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -35,5 +36,5 @@ export async function requireUser() {
     const { redirect } = await import("next/navigation");
     redirect("/login");
   }
-  return { supabase, user: user! };
+  return { supabase: isDemoUser(user) ? bacaSaja(supabase) : supabase, user: user! };
 }

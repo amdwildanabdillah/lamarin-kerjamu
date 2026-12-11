@@ -42,10 +42,10 @@ async function ensureUser() {
   const { data: list } = await db.auth.admin.listUsers({ page: 1, perPage: 1000 });
   const found = list?.users?.find((u) => u.email?.toLowerCase() === EMAIL);
   if (found) {
-    await db.auth.admin.updateUserById(found.id, { password: PASSWORD, user_metadata: meta, email_confirm: true });
+    await db.auth.admin.updateUserById(found.id, { password: PASSWORD, user_metadata: meta, app_metadata: { demo: true }, email_confirm: true });
     return found.id;
   }
-  const { data, error } = await db.auth.admin.createUser({ email: EMAIL, password: PASSWORD, email_confirm: true, user_metadata: meta });
+  const { data, error } = await db.auth.admin.createUser({ email: EMAIL, password: PASSWORD, email_confirm: true, user_metadata: meta, app_metadata: { demo: true } });
   if (error) {
     console.error(`Gagal membuat akun demo: ${error.message}`);
     console.error(`Kalau pesannya soal email tidak diizinkan, jalankan ini di SQL Editor Supabase lalu ulangi:\n  insert into private.allowed_emails (email) values ('${EMAIL}');`);

@@ -26,3 +26,14 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/login");
 }
+
+/** Masuk ke akun demo (hanya aktif di deploy demo). */
+export async function masukDemo() {
+  const email = process.env.DEMO_EMAIL;
+  const password = process.env.DEMO_PASSWORD;
+  if (process.env.NEXT_PUBLIC_DEMO !== "1" || !email || !password) redirect("/login?error=login");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email: email!, password: password! });
+  if (error) redirect("/login?error=login");
+  redirect("/");
+}
