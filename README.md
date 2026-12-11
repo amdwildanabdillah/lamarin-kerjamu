@@ -1,0 +1,119 @@
+# Lamarin
+
+![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-2f9e5b?style=flat-square)
+![Data di Supabase milikmu](https://img.shields.io/badge/data-Supabase%20milikmu-3ecf8e?style=flat-square)
+![Bisa dipasang di HP (PWA)](https://img.shields.io/badge/aplikasi-PWA-5a0fc8?style=flat-square)
+![Gratis di Vercel Hobby](https://img.shields.io/badge/hosting-gratis-black?style=flat-square)
+
+**Lamarin** adalah pelacak lamaran kerja pribadi. Tempel link atau teks lowongan, kolomnya terisi sendiri, lalu pantau semua lamaranmu di satu tempat: tahap, jadwal tes dan interview, pesan ke HR, dan versi CV yang kamu kirim. Dipakai di HP seperti aplikasi biasa.
+
+Semua datamu ada di **project Supabase milikmu sendiri**, bukan di server orang lain. Tidak ada langganan, dan kamu bisa membuka tabelnya kapan saja.
+
+Gratis dan terbuka (lisensi MIT).
+
+**[Cara pasang](#cara-pasang-sendiri-gratis-sekitar-satu-jam)** · **[Fitur](#fitur-utama)** · **[Kalau macet](#kalau-macet)** · **[Ikut berkontribusi](CONTRIBUTING.md)**
+
+> Tampilan aplikasi berbahasa Indonesia. Semua teks ada di `src/` dan mudah diterjemahkan.
+
+## Cocok untuk siapa?
+- Pencari kerja yang melamar ke banyak tempat (JobStreet, Glints, LinkedIn, Threads, email langsung) dan mulai lupa mana yang sudah dihubungi.
+- Orang yang ingin tahu **mana yang perlu di-follow-up** dan **lowongan mana yang segera tutup** tanpa membuka sheet berpuluh-puluh baris.
+- Siapa pun yang tidak mau datanya tertahan di aplikasi lain.
+
+Batasan yang perlu kamu ketahui sebelum memilih:
+- **Satu instalasi untuk satu orang.** Akses dibatasi daftar email yang kamu izinkan. Kalau temanmu juga mau, dia memasang miliknya sendiri (atau kamu daftarkan emailnya, tapi datanya milik akunnya masing-masing).
+- **Offline hanya untuk membaca.** Halaman yang pernah dibuka bisa dilihat tanpa sinyal, tapi mengubah data butuh internet.
+- **Isi otomatis memakai Gemini** (opsional, gratis di Google AI Studio). Tanpa kunci Gemini, lamaran tetap bisa ditambah dengan mengisi kolomnya sendiri.
+- **Pemasangan mandiri butuh ketelitian mengikuti langkah**, tapi tidak perlu bisa pemrograman.
+
+## Fitur utama
+| | |
+|---|---|
+| **Tempel lalu isi** | Link, teks lowongan, atau postingan Threads dibaca Gemini menjadi posisi, perusahaan, gaji, lokasi, dan syarat. Nomor HP dan email dibuang dulu sebelum teks dikirim ke AI. |
+| **Tahap dan status sendiri** | 12 tahap bawaan dari "Belum dilamar" sampai "Diterima". Tambah status dan sumber lowongan buatanmu sendiri, lengkap dengan warna. |
+| **Perjalanan tiap lamaran** | Tonggak tanggal terisi otomatis saat tahap berganti, plus riwayat pesan, dokumen, dan catatan. |
+| **Kalender dan jadwal** | Satu kalender untuk semua lamaran: tes, interview, follow-up, dan batas lowongan. Bisa diekspor `.ics`, atau disinkronkan otomatis ke Google Calendar. |
+| **Pesan siap pakai** | Template dengan variabel (`{perusahaan}`, `{posisi}`, ...) yang bisa disalin atau dibuka langsung di WhatsApp dan email. Aplikasi tidak pernah mengirim pesan sendiri. |
+| **Dokumen** | Simpan link Google Drive tiap versi CV dan portofolio, dan lihat dipakai di lamaran mana. |
+| **Statistik yang bisa diketuk** | Tingkat respons, sebaran per tahap, per sumber, dan per prioritas. Ketuk untuk melihat rinciannya. |
+| **Pengingat** | Notifikasi push harian untuk follow-up, lowongan segera tutup, dan jadwal terdekat (opsional). |
+| **Aplikasi di HP** | Bisa dipasang ke layar utama, mode gelap dan terang, pemberitahuan saat ada versi baru. |
+| **Privat** | Login Google atau email dan sandi, dibatasi daftar email. Row Level Security di semua tabel. |
+
+## Cara pasang sendiri (gratis, sekitar satu jam)
+
+### Sebelum mulai, siapkan ini
+- [ ] **Akun Supabase** (gratis), tempat datamu disimpan.
+- [ ] **Akun GitHub** (gratis), untuk menyalin repo ini ke akunmu.
+- [ ] **Akun Vercel** (gratis, paket Hobby), tempat aplikasinya "ditaruh" supaya bisa dibuka dari HP.
+- [ ] **Laptop atau komputer** dengan Node.js 20 ke atas, dan **HP** untuk memasang aplikasinya.
+- [ ] Waktu sekitar **satu jam** tanpa terburu-buru.
+
+Panduan lengkap dengan penjelasan setiap langkah ada di **[`panduan/pasang-mandiri.md`](panduan/pasang-mandiri.md)**. Ini versi ringkasnya.
+
+### Langkah ringkas
+1. **Buat project Supabase**, lalu di **SQL Editor** tempel dan jalankan seluruh isi [`supabase/setup.sql`](supabase/setup.sql).
+2. **Daftarkan emailmu** di SQL Editor:
+   ```sql
+   insert into private.allowed_emails (email) values ('emailmu@gmail.com');
+   ```
+3. **Buat akun login:** Authentication > Users > *Add user* (email dan sandi, centang auto-confirm), lalu matikan *Allow new users to sign up*.
+4. **Salin repo ini** (*fork*) ke akun GitHub-mu, lalu salin `.env.example` menjadi `.env.local` dan isi minimal: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan `ALLOWED_EMAIL`.
+5. **Coba di komputermu:**
+   ```bash
+   npm install
+   npm run dev
+   ```
+   Buka `http://localhost:3000` dan masuk dengan akun dari langkah 3.
+6. **Pasang di Vercel:** *Add New > Project*, pilih repo-mu, isi variabel lingkungan yang sama dengan `.env.local`, lalu *Deploy*.
+7. **Beri tahu Supabase alamat barunya:** Authentication > URL Configuration, isi Site URL dengan alamat Vercel-mu dan tambahkan `https://alamatmu.vercel.app/**` ke Redirect URLs.
+8. **Pasang di HP:** buka alamat Vercel-mu, lalu *Tambahkan ke layar utama* (di iPhone: Safari > Bagikan > Tambahkan ke Layar Utama).
+
+Selesai. Tambah lamaran pertamamu lewat tombol **+**.
+
+### Yang opsional (bisa menyusul)
+| Fitur | Yang dibutuhkan |
+|---|---|
+| Isi otomatis dari link atau teks | `GEMINI_API_KEY` dari [Google AI Studio](https://aistudio.google.com/) |
+| Login dengan Google | Aktifkan provider Google di Supabase dan isi Client ID dan Secret dari Google Cloud |
+| Sinkron Google Calendar | `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`, plus Calendar API di Google Cloud |
+| Notifikasi push dan pengingat harian | `npm run vapid` untuk membuat kunci, `CRON_SECRET`, dan `SUPABASE_SERVICE_ROLE_KEY` di Vercel |
+| Impor dari spreadsheet lama | `npm run impor`, lihat `data/sheet-export.example.json` |
+
+Langkah rinci tiap fitur opsional ada di [`panduan/opsional.md`](panduan/opsional.md).
+
+### Istilah yang mungkin asing
+<details>
+<summary>Klik untuk membuka penjelasan singkat</summary>
+
+- **Supabase**: layanan database gratis. Di sinilah semua lamaranmu disimpan.
+- **SQL Editor**: kotak di Supabase untuk menempel dan menjalankan perintah database. Kamu hanya perlu menempel isi berkas yang disediakan.
+- **Fork**: menyalin repo ini ke akun GitHub-mu sendiri, supaya kamu bisa memakainya tanpa mengubah yang asli.
+- **Vercel**: tempat gratis untuk menaruh aplikasi web supaya bisa dibuka dari mana saja.
+- **Variabel lingkungan**: kolom isian di Vercel untuk memberi tahu aplikasi kunci dan alamat yang dibutuhkan.
+- **PWA**: aplikasi web yang bisa dipasang di layar utama HP dan terasa seperti aplikasi biasa.
+
+</details>
+
+## Kalau macet
+- **Tidak bisa masuk:** pastikan emailmu ada di `private.allowed_emails` dan di `ALLOWED_EMAIL`. Tulisannya harus sama persis.
+- **Login Google kembali ke halaman login atau `localhost`:** alamat aplikasimu belum ada di *Redirect URLs* Supabase (langkah 7).
+- **Muncul error saat menyimpan lamaran:** kemungkinan ada migrasi yang belum dijalankan. Jalankan `supabase/setup.sql` **sekali saja** di project yang masih kosong. Kalau muncul error "already exists", berarti sebagian sudah pernah dijalankan: jalankan hanya berkas di `supabase/migrations/` yang belum.
+- **Isi otomatis gagal:** cek `GEMINI_API_KEY`.
+- **Notifikasi tidak muncul:** harus lewat https. Di iPhone, aplikasi harus dipasang dulu ke layar utama. Lihat [`panduan/opsional.md`](panduan/opsional.md).
+
+Masih buntu? Buka [Issues](../../issues) di repo ini. Sebutkan langkah mana yang macet dan apa yang tampil di layar. Jangan menyertakan kunci, sandi, atau data lamaranmu.
+
+## Untuk pengembang
+- Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui (Radix) · Supabase (Postgres, Auth, Realtime) · Gemini API.
+- `npm run dev`, `npm run lint`, `npm run build`.
+- Tata letak: `src/app/(app)/` layar setelah login, `src/components/` komponen (dengan `ui/` untuk dasar shadcn), `src/lib/` konstanta, format, dan klien Supabase, `supabase/migrations/` skema dan RLS.
+- Pedoman tampilan dan pola interaksi: [`docs/DESIGN.md`](docs/DESIGN.md).
+
+Saran dan perbaikan disambut lewat Issues atau Pull Request. Baca [`CONTRIBUTING.md`](CONTRIBUTING.md) dulu.
+
+## Keamanan
+Menemukan celah? Jangan buka issue publik. Lihat [`SECURITY.md`](SECURITY.md).
+
+## Lisensi
+MIT. Lihat [`LICENSE`](LICENSE). Hak cipta (c) 2026 amdwildanabdillah.

@@ -1,0 +1,24 @@
+{
+  "sumber": "Contoh format: Google Sheet 'Daftar Lamaran Kerja' (data fiktif)",
+  "diekspor": "2026-01-01",
+  "baris": [
+    {
+      "tab": "Lamar", "baris": 2, "jenis": "lamar", "prioritas": "1 - Lamar dulu",
+      "posisi": "Frontend Developer", "perusahaan": "PT Contoh Digital", "platform": "JobStreet",
+      "status": "Belum dilamar", "lokasi": "Surabaya, onsite", "gaji": "Rp 6 - 8 jt",
+      "syarat": "React, TypeScript; min. 1 tahun pengalaman", "url": "https://example.com/lowongan/1", "catatan": ""
+    },
+    {
+      "tab": "Remote", "baris": 2, "jenis": "remote", "prioritas": "2 - Coba saja",
+      "posisi": "Full Stack Developer", "perusahaan": "Contoh Remote Pte. Ltd.", "platform": "Glints",
+      "status": "Dihubungi HR", "lokasi": "Remote", "gaji": "Tidak ditulis",
+      "syarat": "Next.js, PostgreSQL", "url": "https://example.com/lowongan/2", "catatan": "HR minta jadwal interview minggu depan"
+    },
+    {
+      "tab": "Freelance", "baris": 2, "jenis": "freelance", "prioritas": "Sudah dilamar",
+      "posisi": "Pembuatan Website Company Profile", "perusahaan": "@akun_contoh", "platform": "Threads",
+      "status": "Sudah dilamar", "lokasi": "Remote", "gaji": "Rp 5 jt",
+      "syarat": "", "url": "https://example.com/threads/3", "catatan": "DM sudah dikirim"
+    }
+  ]
+}
