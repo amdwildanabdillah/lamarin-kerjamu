@@ -9,7 +9,9 @@
     "lint": "eslint",
     "impor": "node scripts/import-sheet.mjs",
     "sandi": "node scripts/set-password.mjs",
-    "vapid": "node scripts/make-vapid.mjs"
+    "vapid": "node scripts/make-vapid.mjs",
+    "demo:isi": "node scripts/seed-demo.mjs",
+    "demo:foto": "node scripts/ambil-screenshot.mjs"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "^1.2.4",
@@ -40,6 +42,7 @@
     "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "puppeteer-core": "^26.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

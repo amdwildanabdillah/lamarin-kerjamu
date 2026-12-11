@@ -11,6 +11,25 @@ Semua datamu ada di **project Supabase milikmu sendiri**, bukan di server orang 
 
 Gratis dan terbuka (lisensi MIT).
 
+<table>
+  <tr>
+    <td width="25%" valign="top"><img src="panduan/gambar/beranda.png" alt="Beranda: jumlah lamaran aktif, sebaran per tahap, perlu follow-up, dan jadwal terdekat"></td>
+    <td width="25%" valign="top"><img src="panduan/gambar/lamaran.png" alt="Daftar lamaran dikelompokkan per tahap"></td>
+    <td width="25%" valign="top"><img src="panduan/gambar/detail.png" alt="Detail lamaran dengan perjalanan dan tombol pesan"></td>
+    <td width="25%" valign="top"><img src="panduan/gambar/kalender.png" alt="Kalender semua jadwal dan batas lowongan"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Beranda</sub></td>
+    <td align="center"><sub>Lamaran</sub></td>
+    <td align="center"><sub>Detail dan perjalanan</sub></td>
+    <td align="center"><sub>Kalender</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="panduan/gambar/komputer.png" alt="Tampilan di komputer dengan sidebar" width="100%"></p>
+
+Data pada gambar adalah contoh fiktif.
+
 **[Cara pasang](#cara-pasang-sendiri-gratis-sekitar-satu-jam)** · **[Fitur](#fitur-utama)** · **[Kalau macet](#kalau-macet)** · **[Ikut berkontribusi](CONTRIBUTING.md)**
 
 > Tampilan aplikasi berbahasa Indonesia. Semua teks ada di `src/` dan mudah diterjemahkan.
@@ -107,6 +126,7 @@ Masih buntu? Buka [Issues](../../issues) di repo ini. Sebutkan langkah mana yang
 ## Untuk pengembang
 - Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui (Radix) · Supabase (Postgres, Auth, Realtime) · Gemini API.
 - `npm run dev`, `npm run lint`, `npm run build`.
+- Data contoh dan screenshot: `npm run demo:isi` mengisi akun demo dengan data fiktif, lalu `npm run demo:foto` mengambil gambar di `panduan/gambar/` (langkahnya ada di komentar atas `scripts/ambil-screenshot.mjs`).
 - Tata letak: `src/app/(app)/` layar setelah login, `src/components/` komponen (dengan `ui/` untuk dasar shadcn), `src/lib/` konstanta, format, dan klien Supabase, `supabase/migrations/` skema dan RLS.
 - Pedoman tampilan dan pola interaksi: [`docs/DESIGN.md`](docs/DESIGN.md).
 
