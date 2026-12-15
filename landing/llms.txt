@@ -1,22 +1,17 @@
 # Lamarin
 
-> Pencatat lamaran kerja pribadi yang gratis dan open source (lisensi MIT). Pantau tahap, jadwal wawancara, kontak, dan dokumen. Datanya ada di akunmu sendiri, di database Supabase milikmu.
+> Lamarin adalah aplikasi web gratis dan open source (MIT) dari Vixel Creative untuk mencatat dan memantau lamaran kerja pribadi. Bukan situs lowongan kerja.
 
-Lamarin adalah PWA: dipasang dari browser dan jalan seperti aplikasi, lengkap dengan notifikasi dan pembaruan otomatis. Tidak perlu server sendiri, cukup akun gratis di Supabase dan Vercel.
-
-## Fitur
-
-- Papan tahap: dari belum dilamar sampai diterima, dengan status dan warna sendiri.
-- Kontak rekruter: siapa yang dihubungi untuk tiap lamaran, lengkap dengan catatannya.
-- Dokumen: tautan CV, portofolio, dan surat lamaran untuk tiap lamaran.
-- Pengingat: wawancara dan tes masuk kalender, dikirim sebagai notifikasi ke ponsel, bisa disinkronkan ke Google Calendar.
-- Statistik: dari sumber mana lamaran paling sering dibalas.
-- Data milikmu: hanya email yang diizinkan yang bisa masuk, tanpa iklan dan tanpa pelacakan. Bantuan AI opsional, aktif kalau kamu mengisi kunci Gemini sendiri.
+- Mencatat tahap lamaran, dari belum dilamar sampai diterima, dengan status yang bisa diatur sendiri.
+- Menyimpan jadwal tes dan interview, kontak rekruter, catatan, dan link versi CV.
+- Pengingat lewat notifikasi ponsel dan sinkron opsional ke Google Calendar.
+- Template pesan ke HR; aplikasi tidak pernah mengirim pesan sendiri.
+- Isi otomatis dari link atau teks lowongan dengan kunci Gemini milik pengguna (opsional).
+- Data tersimpan di database Supabase milik pengguna sendiri; hanya email yang diizinkan bisa masuk.
+- Dipasang sebagai PWA dari browser.
 
 ## Tautan
 
-- [Situs](https://lamarin.vixelcreative.codes/): halaman utama Lamarin
-- [Coba demo](https://demo-lamarin.vixelcreative.codes): tanpa daftar, data contoh fiktif, hanya bisa dilihat
-- [Kode di GitHub](https://github.com/amdwildanabdillah/lamarin-kerjamu)
-- [Panduan pasang mandiri](https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md)
-- [Lisensi MIT](https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/LICENSE)
+- Situs: https://lamarin.vixelcreative.codes
+- Kode sumber: https://github.com/amdwildanabdillah/lamarin-kerjamu
+- Pembuat: Vixel Creative, https://vixelcreative.codes
