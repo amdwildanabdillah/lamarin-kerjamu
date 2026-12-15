@@ -42,7 +42,7 @@ Data pada gambar adalah contoh fiktif.
 - Siapa pun yang tidak mau datanya tertahan di aplikasi lain.
 
 Batasan yang perlu kamu ketahui sebelum memilih:
-- **Satu instalasi untuk satu orang.** Akses dibatasi daftar email yang kamu izinkan. Kalau temanmu juga mau, dia memasang miliknya sendiri (atau kamu daftarkan emailnya, tapi datanya milik akunnya masing-masing).
+- **Satu instalasi untuk satu orang.** Akses dibatasi daftar email yang kamu izinkan. Kalau temanmu juga mau, dia memasang Lamarin sendiri di akun Supabase dan Vercel-nya, jadi datanya benar-benar miliknya.
 - **Offline hanya untuk membaca.** Halaman yang pernah dibuka bisa dilihat tanpa sinyal, tapi mengubah data butuh internet.
 - **Isi otomatis memakai Gemini** (opsional, gratis di Google AI Studio). Tanpa kunci Gemini, lamaran tetap bisa ditambah dengan mengisi kolomnya sendiri.
 - **Pemasangan mandiri butuh ketelitian mengikuti langkah**, tapi tidak perlu bisa pemrograman.

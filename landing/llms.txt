@@ -1,0 +1,19 @@
+# Lamarin
+
+> Lamarin adalah aplikasi web gratis dan open source (MIT) untuk mencatat dan memantau lamaran kerja pribadi. Proyek pribadi Wildan (amdwildanabdillah), dibuat di Vixel Creative. Bukan situs lowongan kerja.
+
+- Mencatat tahap lamaran, dari belum dilamar sampai diterima, dengan status yang bisa diatur sendiri.
+- Menyimpan jadwal tes dan interview, catatan lamaran, dan kontak rekruter (nama, peran, WhatsApp, email).
+- Menyimpan link Google Drive tiap versi CV, portofolio, dan sertifikat, lalu melampirkannya ke lamaran.
+- Ringkasan pagi lewat notifikasi ponsel (opsional, diatur sekali saat pasang): lamaran yang perlu follow-up, lowongan yang mau tutup, dan jadwal 36 jam ke depan. Jadwal bisa disinkronkan ke Google Calendar.
+- Template pesan ke HR, termasuk surat lamaran singkat, siap disalin; aplikasi tidak pernah mengirim pesan sendiri.
+- Isi otomatis dari link atau teks lowongan dengan kunci Gemini milik pengguna (opsional).
+- Data tersimpan di database Supabase milik pengguna sendiri; hanya email yang diizinkan bisa masuk. Satu pemasangan untuk satu orang.
+- Dipasang sendiri (sekitar satu jam) lalu dibuka sebagai PWA dari browser. Versi baru: Sync fork di GitHub, lalu aplikasi menawarkan tombol Perbarui.
+
+## Tautan
+
+- Situs: https://lamarin.vixelcreative.codes
+- Kode sumber: https://github.com/amdwildanabdillah/lamarin-kerjamu
+- Panduan pasang: https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md
+- Pembuat: Wildan (amdwildanabdillah), https://github.com/amdwildanabdillah, dibuat di Vixel Creative, https://vixelcreative.codes
