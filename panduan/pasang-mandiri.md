@@ -21,7 +21,7 @@ Hanya email yang terdaftar yang boleh masuk. Di SQL Editor (query baru):
 insert into private.allowed_emails (email) values ('emailmu@gmail.com');
 ```
 
-Ganti dengan emailmu. Untuk beberapa email, jalankan sekali per email.
+Ganti dengan emailmu. Lamarin untuk satu orang, jadi hanya satu email yang bisa didaftarkan. Kalau temanmu juga mau, dia memasang Lamarin sendiri.
 
 ## 4. Buat akun login
 1. **Authentication > Users > Add user > Create new user.**
@@ -61,7 +61,7 @@ Buka `http://localhost:3000` dan masuk dengan email dan sandi dari langkah 4. Ka
 ## 8. Pasang di Vercel
 1. Daftar atau masuk di [vercel.com](https://vercel.com) dengan akun GitHub.
 2. **Add New > Project**, pilih repo `lamarin` hasil fork-mu, **Import**.
-3. Di **Environment Variables**, isi variabel yang sama dengan `.env.local`. Tip: Vercel punya tombol **Import .env** yang menerima isi berkas, jadi tidak perlu mengetik satu-satu.
+3. Di **Environment Variables**, isi variabel yang sama dengan `.env.local` (kecuali `SUPABASE_SERVICE_ROLE_KEY`, yang hanya perlu di Vercel kalau memakai pengingat harian). Tip: Vercel punya tombol **Import .env** yang menerima isi berkas, jadi tidak perlu mengetik satu-satu.
 4. Klik **Deploy**. Setelah selesai kamu mendapat alamat `https://namamu.vercel.app`.
 
 ## 9. Beri tahu Supabase alamat barunya

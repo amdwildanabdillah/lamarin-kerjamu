@@ -26,7 +26,11 @@ if (!url || !key || !ALLOWED_EMAIL) {
   console.error("Isi NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY dan ALLOWED_EMAIL di .env.local dulu.");
   process.exit(1);
 }
-const email = ALLOWED_EMAIL.split(",")[0].trim().toLowerCase();
+const email = ALLOWED_EMAIL.trim().toLowerCase();
+if (!/^[^\s@,;]+@[^\s@,;]+$/.test(email)) {
+  console.error("ALLOWED_EMAIL harus berisi tepat satu email.");
+  process.exit(1);
+}
 const supabase = createClient(url, key, { auth: { persistSession: false } });
 
 const STAGES = [

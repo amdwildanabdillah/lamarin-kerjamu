@@ -12,6 +12,6 @@ Sertakan langkah mengulang dan dampaknya. Kami akan membalas secepatnya dan meng
 ## Yang perlu kamu jaga sebagai pemasang
 - **`SUPABASE_SERVICE_ROLE_KEY`** melewati semua aturan akses. Jangan di-commit, jangan dibagikan, dan hanya diisi di Vercel kalau memakai pengingat harian.
 - **`.env` dan `.env.local`** jangan pernah di-commit. Keduanya sudah diabaikan oleh `.gitignore`.
-- **Matikan pendaftaran publik** di Supabase (Authentication > *Allow new users to sign up*), dan isi `private.allowed_emails` hanya dengan emailmu.
+- **Matikan pendaftaran publik** di Supabase (Authentication > *Allow new users to sign up*), dan isi `private.allowed_emails` hanya dengan emailmu. Tabel itu menolak email pemilik kedua, dan `ALLOWED_EMAIL` hanya menerima satu email.
 - Kunci yang tidak sengaja terpublikasi harus **diganti (rotate)**, bukan hanya dihapus dari repo.
 - Biarkan repo fork-mu **Private** kalau kamu menyimpan data pribadi di dalamnya (mis. berkas impor).

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { isAllowedEmail } from "@/lib/allowed-email";
 import { pushReady, sendPush } from "@/lib/push";
 
 export async function POST() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Sesi habis. Masuk lagi." }, { status: 401 });
+  if (!user || !isAllowedEmail(user.email)) return NextResponse.json({ error: "Sesi habis. Masuk lagi." }, { status: 401 });
   if (!pushReady()) return NextResponse.json({ error: "Kunci VAPID belum diisi di server (NEXT_PUBLIC_VAPID_PUBLIC_KEY dan VAPID_PRIVATE_KEY)." }, { status: 503 });
   const { data: subs } = await supabase.from("push_subscriptions").select("endpoint,p256dh,auth");
   if (!subs?.length) return NextResponse.json({ error: "Belum ada perangkat yang berlangganan. Matikan lalu nyalakan lagi saklar notifikasi." }, { status: 400 });

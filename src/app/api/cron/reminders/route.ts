@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient as createAdmin } from "@supabase/supabase-js";
 import { pushReady, sendPush } from "@/lib/push";
 import { daysUntil, needsFollowUp } from "@/lib/format";
+import { isAllowedEmail } from "@/lib/allowed-email";
 
 // Dipanggil harian oleh Vercel Cron (lihat vercel.json). Dijaga CRON_SECRET.
 // Butuh SUPABASE_SERVICE_ROLE_KEY di server, karena berjalan tanpa sesi login.
@@ -17,6 +18,9 @@ export async function GET(req: Request) {
   let sent = 0;
 
   for (const uid of users) {
+    // Kunci service role melewati RLS, jadi saring sendiri: hanya pemilik ALLOWED_EMAIL yang dikirimi pengingat.
+    const { data: owner } = await db.auth.admin.getUserById(uid);
+    if (!isAllowedEmail(owner?.user?.email)) continue;
     const { data: pref } = await db.from("user_settings").select("*").eq("user_id", uid).maybeSingle();
     const on = { followup: pref?.notif_followup ?? true, deadline: pref?.notif_deadline ?? true, jadwal: pref?.notif_jadwal ?? true };
     const { data: apps } = await db.from("applications").select("id,posisi,tahap,update_terakhir,batas_lowongan").eq("user_id", uid);

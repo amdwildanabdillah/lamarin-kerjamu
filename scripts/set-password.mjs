@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Beri sandi ke akun yang sudah ada (email pertama di ALLOWED_EMAIL), supaya bisa login email + sandi.
+ * Beri sandi ke akun yang sudah ada (email di ALLOWED_EMAIL), supaya bisa login email + sandi.
  * Sandi dibaca dari variabel NEW_PASSWORD, jadi tidak tersimpan di file atau riwayat kode:
  *
  *   NEW_PASSWORD='sandi-barumu' npm run sandi
@@ -24,7 +24,11 @@ if (!password || password.length < 8) {
   process.exit(1);
 }
 
-const email = ALLOWED_EMAIL.split(",")[0].trim().toLowerCase();
+const email = ALLOWED_EMAIL.trim().toLowerCase();
+if (!/^[^\s@,;]+@[^\s@,;]+$/.test(email)) {
+  console.error("ALLOWED_EMAIL harus berisi tepat satu email.");
+  process.exit(1);
+}
 const supabase = createClient(url, key, { auth: { persistSession: false } });
 
 const { data, error } = await supabase.auth.admin.listUsers({ perPage: 200 });

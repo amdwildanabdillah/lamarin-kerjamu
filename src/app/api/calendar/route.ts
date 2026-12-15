@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { isAllowedEmail } from "@/lib/allowed-email";
 import { listApplications } from "@/lib/data";
 import { buildItems, KIND, todayWib, addDays } from "@/lib/calendar";
 import type { Schedule } from "@/lib/types";
@@ -11,7 +12,7 @@ const ymd = (d: string) => d.replace(/-/g, "");
 export async function GET() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Belum login" }, { status: 401 });
+  if (!user || !isAllowedEmail(user.email)) return NextResponse.json({ error: "Belum login" }, { status: 401 });
 
   const [apps, { data: sch }] = await Promise.all([listApplications(supabase), supabase.from("schedules").select("*")]);
   const today = todayWib();

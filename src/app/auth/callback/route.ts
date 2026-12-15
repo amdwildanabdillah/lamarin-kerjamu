@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { isAllowedEmail } from "@/lib/allowed-email";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -15,12 +16,8 @@ export async function GET(request: NextRequest) {
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   if (error || !data.user) return NextResponse.redirect(`${origin}/login?error=login`);
 
-  // Lapisan kedua selain trigger di database: hanya email di ALLOWED_EMAIL yang boleh.
-  const allowed = (process.env.ALLOWED_EMAIL ?? "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-  if (allowed.length && !allowed.includes((data.user.email ?? "").toLowerCase())) {
+  // Lapisan kedua selain penjaga di database: hanya satu email di ALLOWED_EMAIL yang boleh.
+  if (!isAllowedEmail(data.user.email)) {
     await supabase.auth.signOut();
     return NextResponse.redirect(`${origin}/login?error=email`);
   }

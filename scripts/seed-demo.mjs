@@ -9,8 +9,9 @@
  * Butuh di .env.local: NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY.
  * Opsional: DEMO_EMAIL (bawaan demo@lamarin.example) dan DEMO_PASSWORD (bawaan: dibuat acak lalu ditampilkan).
  *
- * Sebelum dijalankan, daftarkan email demo di SQL Editor Supabase (kalau belum):
- *   insert into private.allowed_emails (email) values ('demo@lamarin.example');
+ * Sebelum dijalankan, daftarkan email demo di SQL Editor Supabase (kalau belum). Tandai demo = true,
+ * karena tabel itu hanya boleh berisi satu email pemilik; akun demo hanya bisa membaca datanya sendiri:
+ *   insert into private.allowed_emails (email, demo) values ('demo@lamarin.example', true);
  *
  * Skrip ini hanya menyentuh data milik akun demo. Data akun lain tidak diubah.
  */
@@ -48,7 +49,7 @@ async function ensureUser() {
   const { data, error } = await db.auth.admin.createUser({ email: EMAIL, password: PASSWORD, email_confirm: true, user_metadata: meta, app_metadata: { demo: true } });
   if (error) {
     console.error(`Gagal membuat akun demo: ${error.message}`);
-    console.error(`Kalau pesannya soal email tidak diizinkan, jalankan ini di SQL Editor Supabase lalu ulangi:\n  insert into private.allowed_emails (email) values ('${EMAIL}');`);
+    console.error(`Kalau pesannya soal email tidak diizinkan, jalankan ini di SQL Editor Supabase lalu ulangi:\n  insert into private.allowed_emails (email, demo) values ('${EMAIL}', true);`);
     process.exit(1);
   }
   return data.user.id;

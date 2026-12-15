@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { isAllowedEmail } from "@/lib/allowed-email";
 
 const COLUMNS = [
   "perusahaan", "posisi", "jenis", "platform", "tahap", "prioritas", "lokasi", "mode_kerja",
@@ -17,7 +18,7 @@ function cell(v: unknown) {
 export async function GET() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Belum login" }, { status: 401 });
+  if (!user || !isAllowedEmail(user.email)) return NextResponse.json({ error: "Belum login" }, { status: 401 });
 
   const { data, error } = await supabase
     .from("applications")

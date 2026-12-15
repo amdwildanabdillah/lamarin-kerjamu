@@ -42,7 +42,7 @@ Data pada gambar adalah contoh fiktif.
 - Siapa pun yang tidak mau datanya tertahan di aplikasi lain.
 
 Batasan yang perlu kamu ketahui sebelum memilih:
-- **Satu instalasi untuk satu orang.** Akses dibatasi daftar email yang kamu izinkan. Kalau temanmu juga mau, dia memasang Lamarin sendiri di akun Supabase dan Vercel-nya, jadi datanya benar-benar miliknya.
+- **Satu instalasi untuk satu orang.** Akses dibatasi ke satu email, yaitu emailmu. Kalau temanmu juga mau, dia memasang Lamarin sendiri di akun Supabase dan Vercel-nya, jadi datanya benar-benar miliknya.
 - **Offline hanya untuk membaca.** Halaman yang pernah dibuka bisa dilihat tanpa sinyal, tapi mengubah data butuh internet.
 - **Isi otomatis memakai Gemini** (opsional, gratis di Google AI Studio). Tanpa kunci Gemini, lamaran tetap bisa ditambah dengan mengisi kolomnya sendiri.
 - **Pemasangan mandiri butuh ketelitian mengikuti langkah**, tapi tidak perlu bisa pemrograman.
@@ -59,7 +59,7 @@ Batasan yang perlu kamu ketahui sebelum memilih:
 | **Statistik yang bisa diketuk** | Tingkat respons, sebaran per tahap, per sumber, dan per prioritas. Ketuk untuk melihat rinciannya. |
 | **Pengingat** | Notifikasi push harian untuk follow-up, lowongan segera tutup, dan jadwal terdekat (opsional). |
 | **Aplikasi di HP** | Bisa dipasang ke layar utama, mode gelap dan terang, pemberitahuan saat ada versi baru. |
-| **Privat** | Login Google atau email dan sandi, dibatasi daftar email. Row Level Security di semua tabel. |
+| **Privat** | Login Google atau email dan sandi, dibatasi ke satu email. Row Level Security di semua tabel. |
 
 ## Cara pasang sendiri (gratis, sekitar satu jam)
 
@@ -74,19 +74,19 @@ Panduan lengkap dengan penjelasan setiap langkah ada di **[`panduan/pasang-mandi
 
 ### Langkah ringkas
 1. **Buat project Supabase**, lalu di **SQL Editor** tempel dan jalankan seluruh isi [`supabase/setup.sql`](supabase/setup.sql).
-2. **Daftarkan emailmu** di SQL Editor:
+2. **Daftarkan emailmu** di SQL Editor (hanya satu email; database menolak email kedua):
    ```sql
    insert into private.allowed_emails (email) values ('emailmu@gmail.com');
    ```
 3. **Buat akun login:** Authentication > Users > *Add user* (email dan sandi, centang auto-confirm), lalu matikan *Allow new users to sign up*.
-4. **Salin repo ini** (*fork*) ke akun GitHub-mu, lalu salin `.env.example` menjadi `.env.local` dan isi minimal: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan `ALLOWED_EMAIL`.
+4. **Salin repo ini** (*fork*) ke akun GitHub-mu, lalu salin `.env.example` menjadi `.env.local` dan isi minimal: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan `ALLOWED_EMAIL` (satu email saja, sama dengan langkah 2).
 5. **Coba di komputermu:**
    ```bash
    npm install
    npm run dev
    ```
    Buka `http://localhost:3000` dan masuk dengan akun dari langkah 3.
-6. **Pasang di Vercel:** *Add New > Project*, pilih repo-mu, isi variabel lingkungan yang sama dengan `.env.local`, lalu *Deploy*.
+6. **Pasang di Vercel:** *Add New > Project*, pilih repo-mu, isi variabel lingkungan yang sama dengan `.env.local`, lalu *Deploy*. Pengecualian: `SUPABASE_SERVICE_ROLE_KEY` hanya diisi di Vercel kalau kamu memakai pengingat harian.
 7. **Beri tahu Supabase alamat barunya:** Authentication > URL Configuration, isi Site URL dengan alamat Vercel-mu dan tambahkan `https://alamatmu.vercel.app/**` ke Redirect URLs.
 8. **Pasang di HP:** buka alamat Vercel-mu, lalu *Tambahkan ke layar utama* (di iPhone: Safari > Bagikan > Tambahkan ke Layar Utama).
 
@@ -117,7 +117,7 @@ Langkah rinci tiap fitur opsional ada di [`panduan/opsional.md`](panduan/opsiona
 </details>
 
 ## Kalau macet
-- **Tidak bisa masuk:** pastikan emailmu ada di `private.allowed_emails` dan di `ALLOWED_EMAIL`. Tulisannya harus sama persis.
+- **Tidak bisa masuk:** pastikan emailmu ada di `private.allowed_emails` dan di `ALLOWED_EMAIL`. Tulisannya harus sama persis, dan `ALLOWED_EMAIL` hanya boleh berisi satu email. Kalau kosong atau berisi lebih dari satu, semua login ditolak.
 - **Login Google kembali ke halaman login atau `localhost`:** alamat aplikasimu belum ada di *Redirect URLs* Supabase (langkah 7).
 - **Muncul error saat menyimpan lamaran:** kemungkinan ada migrasi yang belum dijalankan. Jalankan `supabase/setup.sql` **sekali saja** di project yang masih kosong. Kalau muncul error "already exists", berarti sebagian sudah pernah dijalankan: jalankan hanya berkas di `supabase/migrations/` yang belum.
 - **Isi otomatis gagal:** cek `GEMINI_API_KEY`.

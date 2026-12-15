@@ -15,7 +15,7 @@ function GoogleG() {
   );
 }
 
-/** Masuk cepat dengan akun Google. Hanya email di ALLOWED_EMAIL yang diterima (dicek di /auth/callback). */
+/** Masuk cepat dengan akun Google. Hanya satu email di ALLOWED_EMAIL yang diterima (dicek di /auth/callback). */
 export function GoogleButton() {
   const [loading, setLoading] = useState(false);
   return (
