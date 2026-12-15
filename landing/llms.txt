@@ -1,0 +1,22 @@
+# Lamarin
+
+> Pencatat lamaran kerja pribadi yang gratis dan open source (lisensi MIT). Pantau tahap, jadwal wawancara, kontak, dan dokumen. Datanya ada di akunmu sendiri, di database Supabase milikmu.
+
+Lamarin adalah PWA: dipasang dari browser dan jalan seperti aplikasi, lengkap dengan notifikasi dan pembaruan otomatis. Tidak perlu server sendiri, cukup akun gratis di Supabase dan Vercel.
+
+## Fitur
+
+- Papan tahap: dari belum dilamar sampai diterima, dengan status dan warna sendiri.
+- Kontak rekruter: siapa yang dihubungi untuk tiap lamaran, lengkap dengan catatannya.
+- Dokumen: tautan CV, portofolio, dan surat lamaran untuk tiap lamaran.
+- Pengingat: wawancara dan tes masuk kalender, dikirim sebagai notifikasi ke ponsel, bisa disinkronkan ke Google Calendar.
+- Statistik: dari sumber mana lamaran paling sering dibalas.
+- Data milikmu: hanya email yang diizinkan yang bisa masuk, tanpa iklan dan tanpa pelacakan. Bantuan AI opsional, aktif kalau kamu mengisi kunci Gemini sendiri.
+
+## Tautan
+
+- [Situs](https://lamarin.vixelcreative.codes/): halaman utama Lamarin
+- [Coba demo](https://demo-lamarin.vixelcreative.codes): tanpa daftar, data contoh fiktif, hanya bisa dilihat
+- [Kode di GitHub](https://github.com/amdwildanabdillah/lamarin-kerjamu)
+- [Panduan pasang mandiri](https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md)
+- [Lisensi MIT](https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/LICENSE)
