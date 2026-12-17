@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cara pasang Lamarin di Vercel, HP, dan atur AI Gemini</title>
+  <meta name="description" content="Pasang Lamarin di akunmu sendiri dari browser. Ikuti panduan Supabase, GitHub, Vercel, pemasangan di HP, Gemini, kalender, dan pengingat.">
+  <link rel="canonical" href="https://lamarin.vixelcreative.codes/panduan/">
+  <link rel="icon" href="../img/icon.svg">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="stylesheet" href="../gaya.css">
+  <link rel="stylesheet" href="panduan.css">
+  <script src="setup.js" defer></script>
+  <script src="generator.js" defer></script>
+  <script src="panduan.js" defer></script>
+</head>
+<body>
+  <a class="lompat" href="#isi">Lompat ke panduan</a>
+  <nav class="nav" aria-label="Menu utama">
+    <div class="nav-pil">
+      <a class="merek" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">Lamarin</a>
+      <div class="atas-aksi">
+        <a class="tombol tombol-kecil tombol-lime" id="tanya" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20butuh%20bantuan%20memasang%20Lamarin.">Tanya via WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+  <main class="bungkus" id="isi">
+    <header class="intro">
+      <div>
+        <p class="label">Panduan pemasangan</p>
+        <h1>Pasang Lamarin sendiri</h1>
+        <p>Siapkan laptop dan waktu sekitar satu jam. Tujuh langkah pertama cukup lewat browser. Setelah itu kamu bisa mencatat lamaran dari HP dan laptop.</p>
+        <div class="pintasan">
+          <a class="tombol tombol-lime" href="#akun">Mulai dari awal</a>
+          <a class="tombol tombol-garis-terang" href="#ai">Pasang AI Gemini</a>
+        </div>
+      </div>
+      <img src="../img/komputer.webp" alt="Contoh daftar lamaran di Lamarin dengan data fiktif">
+    </header>
+    <div class="tata">
+      <aside>
+        <div class="indeks">
+          <div id="kemajuan" hidden>
+            <label for="progres">Selesai <span id="jumlah">0 dari 7</span></label>
+            <progress id="progres" max="7" value="0"></progress>
+            <small id="lokal">Centang disimpan di browser ini.</small>
+          </div>
+          <nav aria-label="Daftar isi">
+            <a href="#akun">01 · Akun dan salinan</a>
+            <a href="#supabase">02 · Penyimpanan data</a>
+            <a href="#login">03 · Email dan sandi</a>
+            <a href="#kunci">04 · Tiga pengaturan</a>
+            <a href="#deploy">05 · Pasang di Vercel</a>
+            <a href="#alamat">06 · Alamat dan uji coba</a>
+            <a href="#hp">07 · Pasang di HP</a>
+            <b>Fitur tambahan</b>
+            <a href="#ai">AI Gemini</a>
+            <a href="#google">Login Google</a>
+            <a href="#kalender">Google Calendar</a>
+            <a href="#notifikasi">Notifikasi harian</a>
+            <a href="#impor">Impor data lama</a>
+            <b>Setelah terpasang</b>
+            <a href="#update">Pembaruan</a>
+            <a href="#bantuan">Kalau macet</a>
+          </nav>
+        </div>
+      </aside>
+      <div class="materi">
+        <section id="akun" data-langkah>
+          <p class="label">01 / 07</p>
+          <h2>Salin Lamarin ke akunmu</h2>
+          <p>Sudah punya instalasi lama? Langsung ke <a href="#update">cara memperbarui</a>. Untuk pemasangan baru, pilih satu email yang akan kamu pakai masuk ke Lamarin.</p>
+          <ol>
+            <li>Masuk atau daftar di <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a>. Ini tempat menyimpan salinan kode aplikasimu.</li>
+            <li>Buka <a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/fork" target="_blank" rel="noopener">halaman Fork Lamarin</a>. Kalau diminta, pilih akunmu sebagai <b>Owner</b>. Biarkan nama dan cabang utama seperti semula. Klik <b>Create fork</b>.</li>
+            <li>Siapkan akun <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> untuk menyimpan data dan <a href="https://vercel.com/signup" target="_blank" rel="noopener">Vercel</a> untuk menjalankan aplikasi. Pakai akun GitHub yang sama saat menghubungkan Vercel.</li>
+          </ol>
+          <p class="catat">Salinan kode bisa dilihat publik. Jangan tulis sandi, data lamaran, atau kunci rahasia di GitHub. Kamu tidak perlu mengunduh kode untuk pemasangan dasar.</p>
+          <p class="cek">Nama akunmu terlihat di depan <code>lamarin-kerjamu</code> di GitHub.</p>
+        </section>
+        <section id="supabase" data-langkah>
+          <p class="label">02 / 07</p>
+          <h2>Siapkan tempat penyimpanan</h2>
+          <ol>
+            <li>Di <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a>, buat organisasi jika diminta, lalu pilih <b>New project</b>. Beri nama misalnya <code>lamarin</code>, pilih wilayah terdekat, dan simpan sandi database di pengelola sandi. Sandi untuk masuk aplikasi dibuat terpisah nanti.</li>
+            <li>Pilih <b>Create new project</b>. Tunggu sampai siap. Pastikan Data API aktif agar aplikasi bisa terhubung.</li>
+          </ol>
+          <p class="catat"><b>Hanya untuk project baru yang kosong.</b> Sudah pernah memasang Lamarin? Buka <a href="#update">panduan pembaruan</a>. Jangan jalankan kode pemasangan lagi.</p>
+          <div class="generator" id="buat-sql" hidden>
+            <h3>Satu kode untuk semua tabel</h3>
+            <p>Masukkan email yang akan kamu pakai untuk masuk. Kode ini sudah mencakup semua migrasi, izin tabel, dan pendaftaran satu email.</p>
+            <label for="email-sql">Email pemilik Lamarin</label>
+            <input id="email-sql" type="email" placeholder="nama@contoh.com" spellcheck="false" autocomplete="off" required>
+            <small>Halaman ini memproses isian di browser. Hanya progres centang yang disimpan. Kode yang disalin memuat emailmu.</small>
+            <button class="tombol tombol-lime" type="button">Salin kode pemasangan</button>
+            <output role="status"></output>
+            <textarea hidden readonly spellcheck="false" aria-label="Kode SQL untuk disalin manual" rows="6"></textarea>
+          </div>
+          <p id="cadangan-sql">Jika alat tidak muncul, aktifkan JavaScript dan muat ulang atau ikuti <a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md">langkah manual</a> untuk membuat tabel dan mendaftarkan email.</p>
+          <ol start="3" id="jalankan-sql" hidden>
+            <li>Setelah menyalin kode, buka <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> dan pilih project kosong tadi. Buka <b>SQL Editor → New query</b>.</li>
+            <li>Tempel semua kode sekaligus. Abaikan contoh email pada baris komentar yang diawali <code>--</code>. Periksa email di baris <code>insert</code> paling bawah, lalu klik <b>Run</b> satu kali. Kamu tidak perlu membuka berkas migrasi satu per satu.</li>
+          </ol>
+          <p class="cek">Muncul “Success”. Tulisan “No rows returned” juga normal untuk perintah ini.</p>
+          <p>Kalau muncul “already exists”, jangan ulangi. Lihat <a href="#bantuan">cara memeriksa instalasi lama</a>.</p>
+          <p>Alamat emailmu tidak didukung alat ini? Ikuti <a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md">panduan manual di GitHub</a>.</p>
+        </section>
+        <section id="login" data-langkah>
+          <p class="label">03 / 07</p>
+          <h2>Buat akun dan sandi Lamarin</h2>
+          <p>Langkah 2 sudah mengizinkan emailmu. Sekarang buat akun dengan email yang sama di project Supabase tadi. Tidak perlu menjalankan SQL lagi.</p>
+          <ol>
+            <li>Buka <b>Authentication → Users → Add user → Create new user</b>.</li>
+            <li>Isi email yang sama, buat sandi baru untuk Lamarin, centang <b>Auto Confirm User</b>, lalu buat pengguna.</li>
+            <li>Di <b>Authentication → Sign In / Providers</b>, matikan <b>Allow new users to sign up</b> dan simpan. Biarkan login dengan email aktif.</li>
+          </ol>
+          <p class="cek">Emailmu terlihat di daftar Users. Gunakan email yang sama untuk langkah berikutnya, termasuk kalau nanti ingin masuk dengan Google.</p>
+        </section>
+        <section id="kunci" data-langkah>
+          <p class="label">04 / 07</p>
+          <h2>Siapkan pengaturan Vercel</h2>
+          <p>Buka <b>Connect</b> di project Supabase yang sama. Cari <b>Project URL</b> dan <b>Publishable key</b>. Kamu juga bisa menemukan kunci di <b>Project Settings → API Keys</b>.</p>
+          <p class="catat">Gunakan kunci publik saja. Jangan masukkan sandi, kunci <code>secret</code>, <code>service_role</code>, atau kunci Gemini di halaman ini.</p>
+          <div class="generator" id="buat-vercel" hidden>
+            <h3>Tiga isian, sekali salin</h3>
+            <label for="alamat-project">Project URL</label>
+            <input type="url" id="alamat-project" placeholder="https://contoh.supabase.co" spellcheck="false" autocomplete="off" required>
+            <label for="publik">Publishable key atau anon</label>
+            <input id="publik" placeholder="sb_publishable_…" spellcheck="false" autocomplete="off" required>
+            <label for="email-vercel">Email yang didaftarkan di langkah 2</label>
+            <input id="email-vercel" type="email" placeholder="nama@contoh.com" spellcheck="false" autocomplete="off" required>
+            <small>Isian diproses di browser ini. Pastikan alamat dan kunci milik project yang sama.</small>
+            <button class="tombol tombol-lime" type="button">Salin konfigurasi Vercel</button>
+            <output role="status"></output>
+            <textarea hidden readonly spellcheck="false" aria-label="Konfigurasi Vercel untuk disalin manual" rows="5"></textarea>
+          </div>
+          <details>
+            <summary>Lebih suka mengisi satu per satu?</summary>
+            <dl>
+              <dt><code>NEXT_PUBLIC_SUPABASE_URL</code></dt>
+              <dd>Project URL dari Connect, bukan alamat dashboard atau koneksi database.</dd>
+              <dt><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></dt>
+              <dd>Publishable key atau kunci lama bertanda anon.</dd>
+              <dt><code>ALLOWED_EMAIL</code></dt>
+              <dd>Satu email pemilik dari langkah 2, tanpa tanda petik atau koma.</dd>
+            </dl>
+          </details>
+        </section>
+        <section id="deploy" data-langkah>
+          <p class="label">05 / 07</p>
+          <h2>Pasang aplikasi di Vercel</h2>
+          <p>Di Vercel, <b>Deploy</b> berarti menyiapkan aplikasi agar bisa dibuka lewat alamat web pribadi.</p>
+          <ol>
+            <li>Buka <a href="https://vercel.com/new" target="_blank" rel="noopener">New Project</a>. Di <b>Import Git Repository</b>, pilih salinan <code>lamarin-kerjamu</code> di akunmu, lalu <b>Import</b>. Kalau belum muncul, atur akses GitHub untuk salinan itu saja.</li>
+            <li>Pastikan <b>Framework Preset</b> terdeteksi sebagai <b>Next.js</b>. Biarkan <b>Root Directory</b> di folder utama <code>./</code>. Folder <code>landing</code> hanya berisi situs informasi. Biarkan pengaturan build bawaan.</li>
+            <li>Buka <b>Environment Variables</b>. Tempel hasil <a href="#kunci">langkah 4</a> ke kolom <b>Key</b> yang kosong. Periksa apakah muncul tiga baris terpisah dengan nilai yang sesuai. Kalau tidak, kosongkan hasil tempelan dan isi manual sesuai daftar di langkah 4.</li>
+            <li>Pastikan ketiga pengaturan berlaku untuk <b>Production</b>. Lewati pengaturan demo dan AI dulu.</li>
+            <li>Klik <b>Deploy</b>. Tunggu status <b>Ready</b>. Di halaman project, salin alamat utama dari <b>Domains</b> untuk Production. Gunakan alamat tetap ini setiap kali membuka Lamarin.</li>
+          </ol>
+          <p class="cek">Saat membuka alamatmu, muncul halaman masuk Lamarin. Kalau yang muncul situs promosi atau tombol Coba demo, cek folder utama dan pengaturan demo.</p>
+        </section>
+        <section id="alamat" data-langkah>
+          <p class="label">06 / 07</p>
+          <h2>Hubungkan alamat dan coba masuk</h2>
+          <p>Di Supabase buka <b>Authentication → URL Configuration</b>. Ganti bagian <code>contoh-lamarin.vercel.app</code> di bawah dengan domain Production milikmu.</p>
+          <dl>
+            <dt>Site URL</dt><dd><code>https://contoh-lamarin.vercel.app</code></dd>
+            <dt>Redirect URLs → Add URL</dt><dd><code>https://contoh-lamarin.vercel.app/auth/callback</code></dd>
+            <dt>Tambahkan juga untuk Google Calendar</dt><dd><code>https://contoh-lamarin.vercel.app/auth/callback?next=/kalender</code></dd>
+          </dl>
+          <ol>
+            <li>Simpan. Buka alamat utama aplikasi dan masuk dengan email serta sandi dari langkah 3.</li>
+            <li>Ketuk <b>+ → Tambah lamaran</b>. Pilih <b>Isi manual saja</b>, masukkan satu lamaran contoh, ketuk <b>Simpan lamaran</b>, lalu muat ulang halaman.</li>
+          </ol>
+          <p class="cek">Lamaran tetap ada setelah halaman dimuat ulang. Kalau gagal menyimpan, periksa <a href="#izin">izin tabel</a>.</p>
+        </section>
+        <section id="hp" data-langkah>
+          <p class="label">07 / 07</p>
+          <h2>Tambahkan ke layar utama HP</h2>
+          <p>Buka alamat Production dari langkah 5 langsung di browser HP. Masuk dengan akun yang sama.</p>
+          <ul>
+            <li><b>Android, Chrome</b> · Buka menu ⋮, pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>, lalu konfirmasi.</li>
+            <li><b>iPhone, Safari</b> · Ketuk <b>Bagikan → Tambahkan ke Layar Utama</b>. Aktifkan <b>Buka sebagai App Web</b> jika tersedia, lalu ketuk <b>Tambah</b>.</li>
+          </ul>
+          <p class="cek">Buka ikon Lamarin. Pastikan lamaran contoh tadi terlihat. Kamu sudah bisa memakai aplikasi tanpa fitur tambahan. Gunakan koneksi internet untuk menyimpan perubahan.</p>
+        </section>
+        <section id="tambahan" class="gelap">
+          <p class="label">Opsional</p>
+          <h2>Tambah fitur saat kamu butuh</h2>
+          <p id="redeploy">Untuk mengubah pengaturan Vercel, buka project Lamarin → <b>Settings → Environment Variables</b>. Isi nama dan nilai secara terpisah, pilih <b>Production</b>, lalu simpan.</p>
+          <p>Buka <b>Deployments</b>, pilih menu ⋯ pada versi Production terakhir, lalu <b>Redeploy</b>. Tunggu <b>Ready</b> dan muat ulang aplikasi. Lakukan setelah semua isian untuk fitur itu lengkap.</p>
+          <p>Jangan kirim kunci lewat chat atau menambah awalan <code>NEXT_PUBLIC_</code> ke nama kunci rahasia. <a href="https://vercel.com/docs/environment-variables/managing-environment-variables">Panduan Vercel</a></p>
+        </section>
+        <section id="ai">
+          <p class="label">Isi otomatis</p>
+          <h2>Pasang AI Gemini</h2>
+          <p>Gemini membantu mengisi kolom dari teks atau tautan lowongan. Kamu tetap bisa memilih <b>Isi manual saja</b> tanpa AI.</p>
+          <ol>
+            <li>Masuk ke <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio → API Keys</a> dengan akun Google milikmu. Periksa kuota dan biaya akun sebelum memakai layanan.</li>
+            <li>Pilih <b>Create API key</b>. Beri nama Lamarin, pilih project Google milikmu atau buat project baru jika diminta, lalu buat kunci. Kalau project lama belum muncul, cek <b>Projects → Import projects</b>.</li>
+            <li>Salin kunci di AI Studio. Di Vercel tambahkan <code>GEMINI_API_KEY</code> dan tempel kuncinya di <b>Value</b>. Lewati <code>GEMINI_MODEL</code> untuk memakai bawaan aplikasi, <code>gemini-flash-latest</code>.</li>
+            <li><a href="#redeploy">Simpan dan lakukan Redeploy</a>. Buka Lamarin → <b>+ Tambah lamaran</b>. Tempel teks fiktif ini lalu ketuk <b>Isi otomatis</b>.</li>
+          </ol>
+          <pre><code>PT Contoh Nusantara membuka lowongan Desainer Grafis di Bandung. Syaratnya menguasai Figma dan memiliki portofolio.</code></pre>
+          <p class="cek">Periksa perusahaan, posisi, dan lokasi. Koreksi hasilnya sebelum menyimpan. Jika tautan gagal dibaca, tempel teks lowongan langsung.</p>
+          <p class="catat">Teks lowongan dan tautan bisa dikirim ke Gemini. Gunakan lowongan publik. Jangan sertakan CV, sandi, atau data pribadi.</p>
+          <p>Masih gagal? Cek nama kunci, project AI Studio, batas pemakaian, dan status deployment. Jika model tidak tersedia, periksa <a href="https://ai.google.dev/gemini-api/docs/models">daftar model Gemini</a> sebelum mengganti <code>GEMINI_MODEL</code> dan memasang ulang.</p>
+        </section>
+        <section id="google">
+          <p class="label">Akses akun</p>
+          <h2>Masuk dengan Google</h2>
+          <p>Pilih akun Google yang emailnya sama dengan <code>ALLOWED_EMAIL</code>. Tetap simpan sandi Lamarin untuk akses cadangan.</p>
+          <ol>
+            <li>Di Supabase buka <b>Authentication → Sign In / Providers → Google</b>. Salin <b>Callback URL</b> yang berakhiran <code>/auth/v1/callback</code>.</li>
+            <li>Di <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud</a>, pilih atau buat project. Buka <b>Google Auth Platform → Get started</b> jika diminta. Isi nama aplikasi, email dukungan, dan email kontak. Untuk Gmail pribadi pilih <b>External</b>. Di <b>Audience</b>, tambahkan emailmu ke <b>Test users</b> selama statusnya Testing.</li>
+            <li>Pilih <b>Clients → Create client → Web application</b>. Di <b>Authorized JavaScript origins</b> masukkan alamat utama Vercel tanpa garis miring di akhir. Di <b>Authorized redirect URIs</b> tempel Callback URL Supabase dari poin pertama.</li>
+            <li>Klik <b>Create</b>. Simpan <b>Client ID</b> dan <b>Client Secret</b> dengan aman, masukkan keduanya ke pengaturan Google di Supabase, aktifkan Google dan simpan.</li>
+            <li>Cek <a href="#alamat">alamat kembali di Supabase</a>. Buka aplikasi di jendela privat dan pilih <b>Masuk dengan Google</b>.</li>
+          </ol>
+          <p class="cek">Kamu melihat data yang sama dengan saat masuk memakai sandi.</p>
+          <p>Jika muncul <code>redirect_uri_mismatch</code>, cocokkan alamat di Google Cloud dengan Callback URL Supabase. <a href="https://supabase.com/docs/guides/auth/social-login/auth-google">Panduan resmi Supabase</a></p>
+        </section>
+        <section id="kalender">
+          <p class="label">Jadwal</p>
+          <h2>Sambungkan Google Calendar</h2>
+          <ol>
+            <li>Selesaikan <a href="#google">login Google</a>. Di project Google Cloud yang sama, pilih <b>APIs &amp; Services → Library</b>. Cari <b>Google Calendar API</b> dan klik <b>Enable</b>.</li>
+            <li>Di <b>Google Auth Platform → Data Access → Add or remove scopes</b>, pilih izin berikut dan simpan.</li>
+          </ol>
+          <pre><code>https://www.googleapis.com/auth/calendar.app.created</code></pre>
+          <ol start="3">
+            <li>Di Vercel isi <code>GOOGLE_CLIENT_ID</code> dan <code>GOOGLE_CLIENT_SECRET</code> dari client yang dipakai untuk login Google. <a href="#redeploy">Simpan dan Redeploy</a>.</li>
+            <li>Di Lamarin pilih <b>Kalender → Sambungkan kalender lain → Google Calendar → Hubungkan</b>. Periksa nama aplikasi, akun, dan izin sebelum menyetujui.</li>
+          </ol>
+          <p class="cek">Buat jadwal contoh, ketuk <b>Sinkronkan</b>, lalu periksa kalender bernama Lamarin di Google Calendar.</p>
+        </section>
+        <section id="notifikasi">
+          <p class="label">Pengingat</p>
+          <h2>Aktifkan notifikasi di HP</h2>
+          <p>Untuk membuat kunci pengiriman notifikasi, pasang <a href="https://nodejs.org/">Node.js versi LTS</a> di komputer. Di GitHub milikmu pilih <b>Code → Download ZIP</b>, ekstrak, lalu buka folder berisi <code>package.json</code> di VS Code.</p>
+          <ol>
+            <li>Pilih <b>Terminal → New Terminal</b>. Jalankan dua baris berikut satu per satu. Tunggu baris pertama selesai.</li>
+          </ol>
+          <pre><code>npm ci --legacy-peer-deps
+npm run vapid</code></pre>
+          <ol start="2">
+            <li>Simpan hasilnya secara pribadi. Masukkan nama di sebelah kiri tanda sama dengan ke Vercel, lalu isi nilainya dari sebelah kanan. Gunakan <code>NEXT_PUBLIC_VAPID_PUBLIC_KEY</code>, <code>VAPID_PRIVATE_KEY</code> dan <code>VAPID_SUBJECT</code>. Untuk isian terakhir ganti contoh dengan <code>mailto:</code> diikuti email kontakmu.</li>
+            <li>Untuk pengingat harian, tambahkan juga <code>CRON_SECRET</code> dari hasil yang sama dan <code>SUPABASE_SERVICE_ROLE_KEY</code> dari <b>Supabase → Project Settings → API Keys</b> (kunci server <b>secret</b> atau <b>service_role</b>). Kunci server punya akses luas. Untuk fitur ini simpan hanya di Vercel, jangan masukkan ke kolom kunci publik.</li>
+            <li><a href="#redeploy">Simpan dan Redeploy</a>. Buka ikon aplikasi di HP lewat HTTPS. Di iPhone, buka dari layar utama. Pilih <b>Lainnya → Notifikasi</b>, nyalakan, izinkan pemberitahuan, lalu ketuk <b>Kirim tes</b>.</li>
+          </ol>
+          <p class="cek">Notifikasi tes masuk ke perangkat. Untuk ringkasan harian, cek juga <b>Cron Jobs</b> di Vercel untuk <code>/api/cron/reminders</code>. Jadwalnya sekitar pukul 08.00 WIB, hanya jika ada hal yang perlu diingatkan.</p>
+          <p>Kalau tes gagal, cek izin notifikasi di HP dan pastikan kedua kunci VAPID berasal dari proses yang sama. Tes perangkat dan <a href="https://vercel.com/docs/cron-jobs/manage-cron-jobs">jadwal Vercel</a> bekerja terpisah.</p>
+        </section>
+        <section id="impor">
+          <p class="label">Data lama · lanjutan</p>
+          <h2>Impor dari spreadsheet</h2>
+          <p>Ini impor satu kali melalui laptop. Simpan salinan data lama sebelum mengimpor.</p>
+          <ol>
+            <li>Masuk ke Lamarin sekali. Ikuti persiapan komputer dan perintah <code>npm ci</code> di <a href="#notifikasi">bagian notifikasi</a>. Lewati pembuatan kunci VAPID.</li>
+            <li>Di salinan lokal, susun data mengikuti <code>data/sheet-export.example.json</code>, simpan sebagai <code>data/sheet-export.json</code>. Mengganti nama berkas Excel saja tidak mengubah formatnya.</li>
+            <li>Buat berkas lokal <code>.env.local</code> di sebelah <code>package.json</code>. Isi satu pasangan <code>NAMA=nilai</code> per baris untuk <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>ALLOWED_EMAIL</code> dan <code>SUPABASE_SERVICE_ROLE_KEY</code>. Jaga berkas ini dan data lamaran tetap di komputer pribadi.</li>
+            <li>Jalankan <code>npm run impor</code> untuk simulasi. Periksa jumlah dan isi data. Hanya jika sudah sesuai, jalankan <code>npm run impor -- --tulis</code> sekali, lalu cek daftar lamaran.</li>
+          </ol>
+        </section>
+        <section id="update">
+          <p class="label">Perawatan</p>
+          <h2>Perbarui tanpa mengulang pemasangan</h2>
+          <p>Baca catatan perubahan dan cek <a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/tree/main/supabase/migrations">daftar migrasi</a>. Migrasi adalah berkas untuk memperbarui database lama. Jangan jalankan ulang <code>setup.sql</code>.</p>
+          <ol>
+            <li>Jika beralih dari versi sebelum 0008, minta pengguna lain mengekspor lamaran mereka lewat <b>Lainnya → Ekspor CSV</b> sebelum akses dibatasi. Periksa <code>ALLOWED_EMAIL</code> di Vercel, sisakan satu email pemilik.</li>
+            <li>Pastikan migrasi sebelumnya sudah lengkap. Sebelum Sync fork, jalankan isi <a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/supabase/migrations/0008_satu_email.sql">0008_satu_email.sql</a> di Supabase SQL Editor jika belum pernah dijalankan. Jika ada beberapa pemilik, hentikan dulu dan periksa akun yang harus dipertahankan. Instalasi baru dari langkah 2 sudah mencakup berkas ini.</li>
+            <li>Di GitHub buka salinanmu → <b>Sync fork → Update branch</b>. Kalau ada konflik, cek perubahanmu dulu. Tunggu Vercel kembali <b>Ready</b>, lalu buka aplikasi dan ketuk <b>Perbarui</b> jika muncul.</li>
+          </ol>
+        </section>
+        <section id="bantuan">
+          <p class="label">Pemecahan masalah</p>
+          <h2>Kalau macet</h2>
+          <details>
+            <summary>SQL menampilkan “already exists”</summary>
+            <p>Objek itu sudah ada. Periksa project yang kamu buka dan migrasi yang pernah dijalankan. Jika ragu, hentikan dulu. Jangan hapus tabel atau mengulang seluruh setup.</p>
+          </details>
+          <details>
+            <summary>Deploy gagal atau yang terbuka situs promosi</summary>
+            <p>Di Vercel buka deployment yang gagal dan baca error pertama di Build Logs. Pastikan folder utama berisi <code>package.json</code>, pengaturan Next.js aktif, dan tiga isian Production benar. Setelah memperbaikinya, lakukan <a href="#redeploy">Redeploy</a>.</p>
+          </details>
+          <details>
+            <summary>Tidak bisa masuk</summary>
+            <p>“Pemasangan belum lengkap” berarti <code>ALLOWED_EMAIL</code> kosong atau tidak valid. “Tidak diizinkan” berarti alamat yang dipakai berbeda. Cocokkan dengan <b>Authentication → Users</b> dan email di langkah 2. Kalau kembali ke localhost, cek <a href="#alamat">Site URL</a>.</p>
+          </details>
+          <details id="izin">
+            <summary>Gagal menyimpan atau “permission denied for table”</summary>
+            <p>Periksa apakah URL dan kunci berasal dari project yang sama. Untuk pesan <code>permission denied for table</code>, cek nama tabel. <a href="https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically">Supabase dapat meminta izin tabel secara eksplisit</a> meski setup berhasil.</p>
+            <p>Hanya untuk project Lamarin baru yang sudah selesai menjalankan setup. Di Supabase cek bahwa Row Level Security (RLS) aktif dengan aturan <code>pemilik</code> dan <code>satu_email</code> di tabel yang bermasalah. Jika belum, berhenti dan minta bantuan. Jangan matikan RLS.</p>
+            <p>Jika izin pengguna yang sudah masuk belum tersedia, berikut perintah untuk tabel Lamarin pada pemasangan dasar. Jalankan di SQL Editor hanya setelah memeriksa aturan di atas pada semua tabel yang tercantum.</p>
+            <pre><code id="izin-tabel">grant select, insert, update, delete on
+  public.companies, public.applications, public.contacts,
+  public.events, public.schedules, public.templates,
+  public.documents, public.application_documents,
+  public.push_subscriptions, public.user_settings,
+  public.sources, public.custom_stages, public.google_calendar
+to authenticated;</code></pre>
+            <p>Coba simpan lamaran lagi. Jangan memberi akses ke <code>anon</code> atau ke tabel <code>private.allowed_emails</code>.</p>
+          </details>
+          <p>Masih butuh bantuan? Sebutkan langkah terakhir dan pesan error. Tutupi email, sandi, kode verifikasi, kunci API, serta data lamaran sebelum mengirim tangkapan layar.</p>
+          <a class="tombol tombol-biru" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20macet%20saat%20memasang%20Lamarin.%20Bisa%20bantu%3F">Tanya lewat WhatsApp</a>
+        </section>
+      </div>
+    </div>
+    <footer><a href="../">Kembali ke Lamarin</a> · <a href="https://idanabdll.me">Portofolio Wildan</a> · <a href="https://vixelcreative.codes">Vixel Creative</a></footer>
+  </main>
+</body>
+</html>
