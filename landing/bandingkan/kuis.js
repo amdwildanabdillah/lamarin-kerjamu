@@ -1,6 +1,12 @@
 const kuis = document.querySelector('#kuis')
 const rekomendasi = document.querySelector('#rekomendasi')
-document.querySelector('#pilih').hidden = false
+const pilih = document.querySelector('#pilih')
+pilih.hidden = false
+function bukaKuis() {
+  if (location.hash === '#pilih') pilih.open = true
+}
+bukaKuis()
+window.addEventListener('hashchange', bukaKuis)
 kuis.onchange = () => rekomendasi.replaceChildren()
 kuis.onsubmit = event => {
   event.preventDefault()
