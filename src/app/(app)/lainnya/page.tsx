@@ -1,5 +1,6 @@
-import { CircleHelp, Download, FileText, Info, LogOut, MessageSquareText, ScrollText, ShieldCheck, ListChecks, Globe } from "lucide-react";
+import { Activity, CircleHelp, Download, FileText, Info, LogOut, MessageSquareText, ScrollText, ShieldCheck, ListChecks, Globe } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
+import { isDemoUser } from "@/lib/demo";
 import { signOut } from "@/app/login/actions";
 import { FOLLOW_UP_DAYS } from "@/lib/constants";
 import { profileOf } from "@/lib/profile";
@@ -100,6 +101,9 @@ export default async function LainnyaPage() {
         </Group>
 
         <Group header="Bantuan dan info">
+          {!isDemoUser(user) && (
+            <Row href="/lainnya/instalasi" icon={<TileIcon tone="bg-emerald-600"><Activity /></TileIcon>} label="Cek pemasangan" sub="Akses tabel dan pengaturan fitur" />
+          )}
           <Row href="/lainnya/bantuan" icon={<TileIcon tone="bg-orange-500"><CircleHelp /></TileIcon>} label="Bantuan" sub="Cara pakai, pasang ke layar utama" />
           <Row href="/lainnya/privasi" icon={<TileIcon tone="bg-teal-500"><ShieldCheck /></TileIcon>} label="Kebijakan privasi" sub="Data apa yang disimpan" />
           <Row href="/lainnya/syarat" icon={<TileIcon tone="bg-violet-500"><ScrollText /></TileIcon>} label="Syarat penggunaan" />
