@@ -33,7 +33,6 @@
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" /></noscript>
-    <link rel="preload" as="image" href="img/beranda.webp" type="image/webp" />
     <link rel="stylesheet" href="gaya.css" />
     <script type="application/ld+json">
       {
@@ -190,314 +189,211 @@
       }
     </script>
   </head>
-  <body>
+  <body class="utama">
     <a class="lompat" href="#isi">Lompat ke isi</a>
 
     <nav class="nav" aria-label="Utama">
       <div class="nav-pil">
-        <a class="merek" href="/" aria-label="Lamarin, beranda"><img src="img/icon.svg" alt="" width="34" height="34" />Lamarin</a>
-        <ul class="nav-tautan">
+        <a class="merek" href="./"><img src="img/icon.svg" width="34" height="34" alt="">Lamarin</a>
+        <ul class="nav-tautan" id="menu">
+          <li><a href="#cara">Pilih versi</a></li>
           <li><a href="#fitur">Fitur</a></li>
-          <li><a href="#tampilan">Tampilan</a></li>
-          <li><a href="#alat">Alat gratis</a></li>
-          <li><a href="#cara">Cara pasang</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="tools/">Alat gratis</a></li>
+          <li><a href="panduan/">Panduan</a></li>
+          <li><a href="#bantuan">Bantuan</a></li>
         </ul>
         <div class="atas-aksi">
-          <a class="tombol tombol-garis tombol-kecil" href="panduan/">Panduan</a>
-          <a class="tombol tombol-lime tombol-kecil" href="lite/?demo=1">Coba demo</a>
+          <a class="tombol tombol-kecil tombol-biru" href="lite/">Mulai gratis ↗</a>
+          <button id="buka-menu" hidden aria-controls="menu" aria-expanded="false" aria-label="Menu navigasi">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
         </div>
       </div>
     </nav>
 
     <header class="hero">
-      <div class="hero-hias" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-      <div class="bungkus">
-        <div class="hero-isi">
-          <div class="hero-teks">
-            <p class="lencana"><img src="img/icon.svg" alt="" width="22" height="22" />Gratis dan open source</p>
-            <h1>Semua lamaran kerjamu, satu tempat</h1>
-            <p class="slogan">Catat lamaran dan jadwal wawancara di satu HP dengan Lite, atau pakai versi lengkap untuk melanjutkan dari laptop.</p>
-            <div class="aksi">
-              <a class="tombol tombol-lime tombol-besar" href="lite/?demo=1">Coba demo</a>
-              <a class="tombol tombol-garis" href="#bandingkan">Bandingkan versi</a>
-            </div>
-            <p class="catatan">Demo Lite tanpa daftar. Coba ubah data fiktif, lalu muat ulang untuk mengulang.</p>
+      <div class="bungkus dua">
+        <div>
+          <p class="label">Pencatat lamaran kerja</p>
+          <h1>Lamaran banyak.<br>Tetap <em>terpantau.</em></h1>
+          <p class="slogan">Catat lowongan, pantau progres lamaran, dan cek jadwal wawancara di satu tempat.</p>
+          <div class="aksi">
+            <a class="tombol tombol-biru" href="lite/">Pakai Lite gratis <span aria-hidden="true">→</span></a>
+            <a class="tombol tombol-garis" id="demo" href="lite/?demo=1"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 2 18 10 4 18Z"/></svg><span>Coba demo Lite</span></a>
           </div>
+          <p class="catatan">Tanpa daftar · Data Lite tersimpan di browser ini</p>
+        </div>
+        <div class="pratinjau">
           <div class="panggung">
-            <figure class="laptop">
-              <img src="img/komputer.webp" alt="Lamarin di komputer: ringkasan lamaran, jadwal terdekat, dan daftar follow-up" width="1200" height="750" />
+            <figure id="contoh-lite" aria-label="Ilustrasi data demo Lite">
+              <svg class="pesawat" viewBox="0 0 180 96" fill="none" aria-hidden="true">
+                <path d="M3 78C83 96 106 24 69 38S70 101 132 38" stroke="#297853" stroke-width="2" stroke-dasharray="5 5"/>
+                <path d="m105 27 68-21-23 64-16-23-14 9 2-19z" fill="#d4ff4a" stroke="#103d2f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m122 37 51-31-39 41-14 9 8-14z" fill="#148859" stroke="#103d2f" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <div class="map">
+                <strong>Lamaranmu</strong>
+                <div class="baris">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff0d8"/><path d="M9 28a13 13 0 0 1 26 0zM10 31h24" stroke="#e96b28" stroke-width="2" fill="#ff953b"/><path d="M22 8v4M9 13l3 3m23-3-3 3" stroke="#e96b28" stroke-width="2"/></svg>
+                  <div>Desainer Grafis<small>Studio Pagi</small></div><span>Interview HR</span>
+                </div>
+                <div class="baris">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#def6e8"/><path fill="#118556" d="M20 34Q4 32 9 13q14 4 11 21M23 31Q19 11 36 9q2 18-13 22"/></svg>
+                  <div>Frontend Developer<small>Kebun Kode</small></div><span>Sudah dilamar</span>
+                </div>
+                <div class="baris">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e5edff"/><path fill="#467bdd" d="m10 14 24-5-5 22-19 5z"/><path fill="#95bdff" d="m10 14 24-5-10 15z"/></svg>
+                  <div>Penulis Konten<small>Kertas Biru</small></div><span>Belum dilamar</span>
+                </div>
+              </div>
+              <div class="agenda">
+                <svg width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-12 5 2 2 4-4"/></svg>
+                <div>Wawancara · Studio Pagi<small>Besok, pukul 10.00</small></div>
+              </div>
             </figure>
-            <figure class="ponsel">
-              <img src="img/beranda.webp" alt="Beranda Lamarin di ponsel" width="480" height="1039" fetchpriority="high" />
-            </figure>
-            <p class="cip cip-a">Pengingat di versi lengkap</p>
-            <p class="cip cip-b">Data milikmu</p>
+            <figure id="contoh-full" hidden><img src="img/komputer.webp" width="1200" height="750" alt="Daftar lamaran di Lamarin Full dengan data contoh"></figure>
           </div>
+          <div class="saklar" hidden role="group" aria-label="Pilih contoh versi">
+            <button aria-controls="contoh-lite" aria-pressed="true">Lite</button>
+            <button aria-controls="contoh-full" aria-pressed="false">Full</button>
+          </div>
+          <small id="keterangan" role="status">Ilustrasi demo Lite · Data fiktif</small>
         </div>
       </div>
     </header>
 
-    <ul class="bukti" aria-label="Ringkasan">
-      <li>Gratis, kode terbuka (MIT)</li>
-      <li>Data di perangkat atau Supabase</li>
-      <li>Bisa dipasang di HP</li>
-      <li>Ekspor lamaran ke CSV</li>
-    </ul>
-
     <main id="isi">
-      <section id="masalah" class="gelap" aria-labelledby="judul-masalah">
-        <div class="bungkus">
-          <p class="label muncul">Masalahnya</p>
-          <h2 id="judul-masalah" class="judul-bagian muncul">Makin banyak yang dilamar, makin berantakan catatannya</h2>
-          <ul class="masalah" data-susun>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
-              <h3>Lowongan hilang di tab</h3>
-              <p>Tautan lowongan tersebar di chat, tab browser, dan tangkapan layar. Pas dicari, tidak ketemu.</p>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-              <h3>Lupa follow-up</h3>
-              <p>Sudah seminggu tanpa kabar, tapi kamu tidak ingat sudah menghubungi siapa dan kapan.</p>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
-              <h3>Jadwal wawancara bentrok</h3>
-              <p>Dua wawancara di jam yang sama atau tes yang terlewat, karena jadwalnya tercecer.</p>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18" /></svg>
-              <h3>Spreadsheet yang tak terurus</h3>
-              <p>Awalnya rapi, lalu kolomnya melebar dan tidak pernah diperbarui lagi.</p>
-            </li>
-          </ul>
-          <p class="jawab muncul">Lamarin merapikan semuanya, <mark>di akunmu sendiri.</mark></p>
+
+      <section id="cara" class="pita">
+        <div class="bungkus" id="bandingkan">
+          <h2>Pilih cara pakai Lamarin</h2>
+          <div class="dua pilihan">
+            <article>
+              <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Lamarin Lite</h3>
+              <p>Langsung catat di satu perangkat, bahkan saat offline. Isi manual dan ekspor cadangan sebelum pindah HP atau menghapus data browser.</p>
+              <div class="aksi"><a href="lite/">Buka Lite →</a><a href="panduan/#lite">Panduan Lite</a></div>
+            </article>
+            <article id="versi-lengkap">
+              <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16V5h16v5M1 19h11"/><rect x="15" y="11" width="7" height="11" rx="1"/></svg>Lamarin Full</h3>
+              <p>Lanjutkan dari HP ke laptop. Aktifkan AI dan pengingat jika perlu. Pasang versi lengkap di akunmu sendiri, gratis dengan panduan atau dibantu Vixel.</p>
+              <div class="aksi"><a href="panduan/#akun">Pasang sendiri →</a><a href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20mau%20pakai%20Lamarin.%20Bisa%20bantu%20pasangkan%20di%20akun%20milikku%3F">Minta bantuan ↗</a></div>
+            </article>
+          </div>
+          <a class="banding" href="bandingkan/">Bandingkan semua fitur dan ikuti kuis singkat →</a>
         </div>
       </section>
 
-      <section id="fitur" aria-labelledby="judul-fitur">
-        <div class="bungkus">
-          <p class="label muncul">Fitur</p>
-          <h2 id="judul-fitur" class="judul-bagian muncul">Fitur Lamarin versi lengkap</h2>
-          <ul class="fitur" data-susun>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1" /><rect x="10" y="4" width="5" height="10" rx="1" /><rect x="17" y="4" width="4" height="6" rx="1" /></svg>
-              <h3>Papan tahap</h3>
-              <p>Dari belum dilamar sampai diterima. Tambah statusmu sendiri dan beri warna.</p>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.2c2.7.2 5 2.3 5 5.3" /></svg>
-              <h3>Kontak rekruter</h3>
-              <p>Simpan siapa yang kamu hubungi untuk tiap lamaran: nama, peran, WhatsApp, dan email.</p>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h7" /></svg>
-              <h3>Dokumen</h3>
-              <p>Link Google Drive CV, portofolio, dan sertifikat, siap dilampirkan ke tiap lamaran. Surat lamaran tersedia sebagai template teks siap salin.</p>
-            </li>
-            <li class="muncul kartu-biru">
-              <div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
-                <h3>Ringkasan pagi di ponsel</h3>
-                <p>Tiap pagi ada ringkasan di HP: lamaran yang perlu follow-up, lowongan yang mau tutup, dan jadwal 36 jam ke depan. Opsional, diatur sekali saat pasang. Jadwal juga bisa disinkronkan ke Google Calendar.</p>
-              </div>
-              <div class="vis vis-ingat" aria-hidden="true">
-                <p class="baris"><span>Interview HR · Nusantara Digital</span><em>Besok 10:30</em></p>
-                <p class="baris"><span>Interview user · Langit Biru</span><em>Lusa 14:00</em></p>
-                <p class="baris"><span>Follow-up Studio Lentera</span><em>Hari ini</em></p>
-              </div>
-            </li>
-            <li class="muncul">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
-              <h3>Statistik</h3>
-              <p>Lihat dari sumber mana lamaranmu paling sering dibalas.</p>
-            </li>
-            <li class="muncul kartu-lime">
-              <div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
-                <h3>Datamu milikmu</h3>
-                <p>Database ada di Supabase milikmu sendiri. Hanya email yang kamu izinkan yang bisa masuk, tanpa iklan dan tanpa pelacakan.</p>
-              </div>
-              <div class="vis vis-tahap" aria-hidden="true">
-                <span>Belum dilamar</span><span>Sudah dilamar</span><span class="on">Wawancara</span><span>Tes teknis</span><span>Penawaran</span><span>Diterima</span>
-              </div>
-            </li>
+      <section class="bungkus dua" id="fitur">
+        <div>
+          <p class="label">Lamarin Full</p>
+          <h2>Dari simpan lowongan sampai wawancara</h2>
+          <div class="manfaat">
+            <h3>Tempel teks atau link lowongan</h3>
+            <p>Gemini bisa membantu mengisi kolom. Periksa hasilnya sebelum menyimpan. <a href="panduan/#ai">Cara mengaktifkan AI</a></p>
+            <h3>Lihat perkembangan tiap lamaran</h3>
+            <p>Pindahkan tahap, simpan kontak rekruter dan tautan CV, lalu bandingkan respons dari tiap sumber lowongan.</p>
+            <h3>Ingat kapan harus menghubungi HR</h3>
+            <p>Aktifkan ringkasan pagi untuk jadwal dan tindak lanjut. Kamu juga bisa menyinkronkan jadwal ke Google Calendar.</p>
+          </div>
+          <a href="https://demo-lamarin.vixelcreative.codes">Lihat demo Full · Hanya baca ↗</a>
+        </div>
+        <div id="tampilan">
+          <ul class="galeri">
+            <li><figure><div class="bingkai"><img src="img/lamaran.webp" alt="Daftar lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Daftar lamaran</figcaption></figure></li>
+            <li><figure><div class="bingkai"><img src="img/detail.webp" alt="Detail satu lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Detail lamaran</figcaption></figure></li>
+            <li><figure><div class="bingkai"><img src="img/kalender.webp" alt="Kalender jadwal" width="480" height="1039" loading="lazy" /></div><figcaption>Kalender</figcaption></figure></li>
+            <li><figure><div class="bingkai"><img src="img/statistik.webp" alt="Statistik lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Statistik</figcaption></figure></li>
+            <li><figure><div class="bingkai"><img src="img/beranda-terang.webp" alt="Beranda dengan tema terang" width="480" height="1039" loading="lazy" /></div><figcaption>Tema terang</figcaption></figure></li>
           </ul>
+          <div class="kendali" hidden><button aria-label="Gambar sebelumnya">←</button><span role="status"></span><button aria-label="Gambar berikutnya">→</button></div>
         </div>
       </section>
-
-      <section id="tampilan" class="putih" aria-labelledby="judul-tampilan">
-        <div class="bungkus">
-          <p class="label muncul">Tampilan</p>
-          <h2 id="judul-tampilan" class="judul-bagian muncul">Versi lengkap di ponselmu</h2>
-          <p class="pengantar muncul">Semua gambar memakai data contoh fiktif. Tersedia tema gelap dan terang.</p>
-          <ul class="galeri" data-susun>
-            <li class="muncul"><figure><div class="bingkai"><img src="img/lamaran.webp" alt="Daftar lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Daftar lamaran</figcaption></figure></li>
-            <li class="muncul"><figure><div class="bingkai"><img src="img/detail.webp" alt="Detail satu lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Detail lamaran</figcaption></figure></li>
-            <li class="muncul"><figure><div class="bingkai"><img src="img/kalender.webp" alt="Kalender jadwal" width="480" height="1039" loading="lazy" /></div><figcaption>Kalender</figcaption></figure></li>
-            <li class="muncul"><figure><div class="bingkai"><img src="img/statistik.webp" alt="Statistik lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Statistik</figcaption></figure></li>
-            <li class="muncul"><figure><div class="bingkai"><img src="img/beranda-terang.webp" alt="Beranda dengan tema terang" width="480" height="1039" loading="lazy" /></div><figcaption>Tema terang</figcaption></figure></li>
-          </ul>
-        </div>
-      </section>
+      <aside class="bungkus pindah">
+        <div><h3>Sudah punya spreadsheet lamaran?</h3><p>Salin data lama ke Lamarin Full lewat laptop. Buat cadangan dulu sebelum mengimpor.</p></div>
+        <a href="panduan/#impor">Pelajari cara impor →</a>
+      </aside>
 
       <section id="alat" aria-labelledby="judul-alat">
         <div class="bungkus">
           <p class="label">Alat gratis</p>
-          <h2 class="judul-bagian" id="judul-alat">Lagi mau melamar ke mana?</h2>
+          <h2 class="judul-bagian" id="judul-alat">Alat bantu cari kerja</h2>
           <p class="pengantar">Susun pesan atau hitung respons lamaran langsung di browser. Tanpa daftar, tanpa memasang Lamarin.</p>
           <div class="alat-grid">
             <a href="tools/lamaran-whatsapp/"><b>Lamaran WhatsApp</b><span>Kenalkan dirimu ke rekruter dalam pesan singkat.</span></a>
             <a href="tools/email-lamaran/"><b>Email lamaran</b><span>Siapkan subjek dan isi email untuk posisi incaranmu.</span></a>
             <a href="tools/follow-up-hr/"><b>Follow-up HR</b><span>Tanyakan kabar setelah mengirim lamaran atau wawancara.</span></a>
-            <a href="tools/kalkulator-respons/"><b>Tingkat respons</b><span>Hitung berapa persen lamaran yang mendapat tanggapan.</span></a>
           </div>
-          <p class="pengantar"><a href="tools/jadwal/">Buat jadwal interview atau follow-up</a> · <a href="template/lamaran.csv" download>Unduh template spreadsheet</a></p>
-          <p class="pengantar">Mau mencocokkan CV dengan lowongan dulu? <a href="https://beresincv.vixelcreative.codes/" rel="noopener">Coba BeresinCV ↗</a></p>
+          <p class="pengantar"><a href="tools/">Lihat semua alat dan template →</a></p>
         </div>
       </section>
 
-      <section id="cara" aria-labelledby="judul-cara">
-        <div class="bungkus">
-          <p class="label muncul">Cara pasang</p>
-          <div id="bandingkan">
-            <h2 id="judul-cara" class="judul-bagian">Lite atau versi lengkap?</h2>
-            <p class="pengantar">Keduanya gratis untuk dipasang sendiri. Kamu bisa mencatat lamaran, mengubah tahap, dan memantau jadwal di HP.</p>
-            <div class="beda">
-              <article>
-                <h3>Lite</h3>
-                <p><strong>Pilih kalau</strong> kamu ingin langsung mencatat dari satu perangkat, bahkan saat sinyal putus.</p>
-                <p><strong>Perlu diingat</strong> · Tanpa login, siapa pun yang memakai profil browser yang sama bisa melihat catatanmu. Kalau HP hilang atau data situs dihapus, kamu perlu cadangan JSON untuk memulihkannya.</p>
-                <a href="lite/">Buka Lite →</a>
-              </article>
-              <article>
-                <h3>Versi lengkap</h3>
-                <p><strong>Pilih kalau</strong> kamu mencari lowongan di HP, melamar lewat laptop, dan ingin melacak CV yang kamu kirim.</p>
-                <p><strong>Perlu diingat</strong> · Siapkan waktu sekitar satu jam untuk pemasangan. Kamu mengelola akun dan pembaruan sendiri. AI, kalender Google, dan pengingat perlu pengaturan tambahan.</p>
-                <a href="#versi-lengkap">Lihat cara pasang →</a>
-              </article>
-            </div>
-            <details class="pemilih rincian">
-              <summary>Bandingkan fitur satu per satu</summary>
-              <table aria-label="Perbandingan fitur Lamarin Lite dan versi lengkap">
-                <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Lite</th><th scope="col">Versi lengkap</th></tr></thead>
-                <tbody>
-                <tr><th scope="row">Mulai pakai</th><td>Langsung buka di browser pribadi. Tanpa akun.</td><td>Siapkan GitHub, Supabase, dan Vercel. Masuk dengan satu email.</td></tr>
-                <tr><th scope="row">Penyimpanan</th><td>Di browser dan perangkat yang kamu pakai.</td><td>Di Supabase milikmu. Data yang sama bisa dibuka dari HP dan laptop.</td></tr>
-                <tr><th scope="row">Tanpa internet</th><td>Bisa membaca dan mengedit setelah Lite siap offline.</td><td>Bisa membaca halaman yang sudah tersimpan. Perubahan perlu internet.</td></tr>
-                <tr><th scope="row">Mencatat lowongan</th><td>Isi sendiri posisi, perusahaan, dan catatan.</td><td>Isi manual atau gunakan Gemini untuk membaca teks dan tautan lowongan.</td></tr>
-                <tr><th scope="row">Status dan statistik</th><td>12 tahap dan ringkasan jumlah lamaran serta tingkat respons.</td><td>Tambah status sendiri, lihat riwayat dan bandingkan respons per sumber.</td></tr>
-                <tr><th scope="row">Jadwal</th><td>Satu jadwal per lamaran, tanpa notifikasi.</td><td>Beberapa jadwal per lamaran. Notifikasi dan Google Calendar bisa diaktifkan.</td></tr>
-                <tr><th scope="row">Pesan dan CV</th><td>Draf pesan follow-up. Tautan CV bisa ditulis di catatan.</td><td>Template pesan dan catatan versi CV yang dikirim ke tiap perusahaan.</td></tr>
-                <tr><th scope="row">Pindah perangkat</th><td>Ekspor JSON lalu pulihkan di Lite tujuan. Keduanya tidak tersinkron otomatis.</td><td>Masuk di perangkat lain dengan akun yang sama.</td></tr>
-                <tr><th scope="row">Ekspor</th><td>CSV untuk spreadsheet dan JSON untuk cadangan Lite.</td><td>CSV untuk daftar lamaran. Belum bisa memulihkan JSON Lite langsung.</td></tr>
-                </tbody>
-              </table>
-            </details>
-            <p class="pengantar"><strong>Mau coba dulu?</strong> Di <a href="lite/?demo=1">demo Lite</a>, perubahan hilang saat halaman dimuat ulang. Di <a href="https://demo-lamarin.vixelcreative.codes">demo versi lengkap</a>, kamu hanya bisa melihat data contoh. Gunakan versi pilihanmu untuk mencatat lamaran sungguhan.</p>
+      <section class="pita" id="bantuan">
+        <div class="bungkus dua">
+          <div>
+            <p class="label">Bantuan pemasangan</p>
+            <h2>Ingin pakai Full tapi bingung mulai dari mana?</h2>
+            <p>Vixel Creative bisa mendampingi kamu menyiapkan akun, mengatur akses, dan mencoba lamaran pertama. Akun tetap kamu pegang. Bayar seikhlasnya.</p>
+            <div class="aksi"><a class="tombol tombol-lime" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20mau%20pakai%20Lamarin.%20Bisa%20bantu%20pasangkan%20di%20akun%20milikku%3F">Minta bantuan via WhatsApp ↗</a><a href="panduan/">Pasang sendiri</a></div>
           </div>
-          <details id="pilih" class="pemilih" hidden>
-            <summary>Bingung pilih yang mana? Jawab tiga pertanyaan</summary>
-            <form id="kuis">
-              <label>Perangkat yang tersedia
-                <select id="perangkat"><option>HP saja</option><option>HP dan komputer</option><option>Komputer saja</option></select>
-              </label>
-              <label>Fitur yang paling kamu butuhkan
-                <select id="butuh"><option>Catatan dan jadwal lokal</option><option>Sinkronisasi HP dan laptop</option><option>Isi otomatis dengan AI</option><option>Notifikasi harian</option><option>Fitur khusus</option></select>
-              </label>
-              <label>Seberapa familier kamu dengan GitHub?
-                <select id="terbiasa"><option>Belum pernah pakai</option><option>Bisa mengikuti panduan sendiri</option></select>
-              </label>
-              <button class="tombol tombol-biru">Lihat saran</button>
-            </form>
-            <div id="rekomendasi" role="status"></div>
-          </details>
-          <article class="pesanan lite">
-            <div>
-              <h3>Lamarin Lite · Gratis</h3>
-              <p>Buka Lite dari browser atau pasang di hosting sendiri. Untuk berpindah alamat, ekspor JSON dulu. Cadangan ini hanya bisa dipulihkan di Lite.</p>
-              <p><a href="lamarin-lite.zip" download>Unduh ZIP untuk hosting sendiri</a> · <a href="panduan/#lite">Panduan Lite</a></p>
-            </div>
-            <a class="tombol tombol-lime" href="lite/">Buka Lite</a>
-          </article>
-          <h3 id="versi-lengkap" class="lengkap">Pasang versi lengkap</h3>
-          <div class="kartu-pilihan" data-susun>
-            <article class="kartu muncul">
-              <h3>Pasang sendiri</h3>
-              <p class="harga">Gratis</p>
-              <p>Siapkan laptop dan waktu sekitar satu jam. Ikuti langkahnya di browser, tanpa perlu mengetik perintah di terminal.</p>
-              <ul>
-                <li>Siapkan tempat penyimpanan data di Supabase.</li>
-                <li>Salin kode dari GitHub dan pasang di Vercel.</li>
-                <li>Buka Lamarin di HP dan tambahkan ke layar utama.</li>
-              </ul>
-              <a class="tombol tombol-garis" href="panduan/">Baca panduan gratis</a>
-            </article>
-            <article class="kartu vixel muncul" id="bantuan">
-              <h3>Pasang dengan bantuan</h3>
-              <p class="harga">Bayar seikhlasnya</p>
-              <p>Baru mulai atau sudah mencoba tapi macet? Vixel Creative bisa mendampingimu sampai Lamarin siap dipakai.</p>
-              <ul>
-                <li>Siapkan penyimpanan data di akunmu sendiri.</li>
-                <li>Atur akses masuk dengan emailmu.</li>
-                <li>Pasang di HP dan coba catat lamaran pertama.</li>
-              </ul>
-              <a class="tombol tombol-lime" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20mau%20pakai%20Lamarin.%20Bisa%20bantu%20pasangkan%20di%20akun%20milikku%3F">Minta bantuan via WhatsApp</a>
-            </article>
-          </div>
-          <div class="pesanan muncul" id="custom">
-            <div>
-              <h3>Butuh fitur atau tampilan khusus?</h3>
-              <p>Ceritakan idemu ke Vixel Creative. Biaya kustomisasi disepakati sesuai kebutuhan.</p>
-            </div>
-            <a class="tombol tombol-garis" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20ingin%20diskusi%20soal%20fitur%20atau%20tampilan%20khusus%20untuk%20Lamarin.">Diskusi via WhatsApp</a>
+          <div id="custom">
+            <h3>Butuh fitur khusus?</h3>
+            <p>Ceritakan kebutuhanmu dan sepakati biaya kustomisasi dengan Vixel Creative sebelum mulai.</p>
+            <a href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20ingin%20diskusi%20soal%20fitur%20atau%20tampilan%20khusus%20untuk%20Lamarin.">Diskusi lewat WhatsApp ↗</a>
           </div>
         </div>
       </section>
+      <section class="bungkus dua" id="cerita">
+        <div>
+          <p class="label">Di balik Lamarin</p>
+          <h2>Awalnya cuma malas ngisi spreadsheet.</h2>
+          <p>Aku sudah mencatat lamaran secara digital. Tapi setiap ketemu lowongan baru, aku masih harus mengetik ulang satu per satu. Dari situ aku bikin Lamarin.</p>
+          <a href="tentang/">Baca cerita Wildan dan coba simulasi AI →</a>
+        </div>
+        <blockquote lang="en">Digitize the mess.<br>Automate the rest.<cite><a href="https://idanabdll.me">Wildan</a> · <a href="https://vixelcreative.codes">Vixel Creative</a></cite></blockquote>
+      </section>
 
-      <section id="faq" class="putih" aria-labelledby="judul-faq">
+      <section id="faq" aria-labelledby="judul-faq">
         <div class="bungkus faq-tata">
           <div class="faq-kepala">
-            <p class="label muncul">FAQ</p>
-            <h2 id="judul-faq" class="judul-bagian muncul">Pertanyaan yang sering muncul</h2>
-            <p class="pengantar muncul">Masih ada yang bikin bingung? Tanya soal fitur, cara pasang, atau kebutuhan khusus lewat WhatsApp.</p>
-            <a class="tombol tombol-biru muncul" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20tertarik%20dengan%20Lamarin.%20Boleh%20tanya-tanya%20dulu%3F">Tanya lewat WhatsApp</a>
+            <p class="label">FAQ</p>
+            <h2 id="judul-faq" class="judul-bagian">Pertanyaan yang sering muncul</h2>
+            <p class="pengantar">Masih ada yang bikin bingung? Tanya soal fitur, cara pasang, atau kebutuhan khusus lewat WhatsApp.</p>
+            <a class="tombol tombol-biru" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20tertarik%20dengan%20Lamarin.%20Boleh%20tanya-tanya%20dulu%3F">Tanya lewat WhatsApp</a>
           </div>
-          <div class="faq" data-susun>
-            <details class="muncul">
+          <div class="faq">
+            <details>
               <summary>Apa itu Lamarin?</summary>
               <p>Aplikasi web untuk mencatat semua lamaran kerjamu di satu tempat: tahap lamaran, jadwal tes dan interview, kontak rekruter, dan versi CV yang kamu kirim. Lamarin adalah proyek pribadi Wildan (amdwildanabdillah), dibuat di Vixel Creative.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Apakah Lamarin gratis?</summary>
               <p>Ya. Aplikasi, kode berlisensi MIT, dan panduan pemasangan gratis. Kalau kamu memilih bantuan pemasangan dari Vixel Creative, kamu bisa membayar seikhlasnya.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Apa yang perlu kusiapkan kalau minta bantuan?</summary>
               <p>Siapkan akses ke email dan akun GitHub, Supabase, serta Vercel milikmu. Kalau belum punya akun, kamu bisa minta panduan membuatnya. Masukkan sendiri sandi dan kode verifikasi. Jangan kirim keduanya lewat chat.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Di mana data lamaranku disimpan?</summary>
               <p>Lite menyimpan data di browser pada perangkat ini. Siapa pun yang memakai profil browser yang sama bisa membukanya. Versi lengkap menyimpan data di Supabase milikmu dengan akses satu email.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Apakah Lamarin aplikasi native?</summary>
               <p>Kedua versi adalah aplikasi web. Kamu bisa membukanya di browser atau menambahkannya ke layar utama HP.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Apakah harus pakai AI?</summary>
               <p>Tidak. Lite memakai pengisian manual. Di versi lengkap, kamu bisa memilih isi manual atau mengaktifkan isi otomatis dengan kunci Gemini milikmu.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Bisakah Lamarin mengingatkan jadwal interview?</summary>
               <p>Di versi lengkap, kamu bisa mengaktifkan notifikasi pagi untuk jadwal 36 jam ke depan dan menyinkronkan jadwal ke Google Calendar. Di Lite, buka tab Jadwal untuk melihatnya sendiri.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Bisa dipakai bareng teman?</summary>
               <p>Lamarin dirancang untuk satu orang. Temanmu bisa membuka Lite di browser pribadinya atau memasang versi lengkap di akunnya sendiri.</p>
             </details>
-            <details class="muncul">
+            <details>
               <summary>Bisa dicoba tanpa daftar?</summary>
               <p>Bisa. Di demo Lite, kamu bisa mengubah data fiktif sampai halaman dimuat ulang. Demo versi lengkap hanya bisa dibaca.</p>
             </details>
@@ -505,66 +401,13 @@
         </div>
       </section>
 
-      <section id="cerita" aria-labelledby="judul-cerita">
-        <div class="bungkus kisah">
-          <div>
-            <p class="label">Di balik Lamarin</p>
-            <h2 id="judul-cerita" class="judul-bagian">Awalnya cuma malas ngisi spreadsheet.</h2>
-            <p>Aku dulu mencari lowongan satu per satu. Begitu ketemu yang cocok, aku buka Google Sheets. Ketik nama perusahaan, posisi, lokasi, lanjut ke kolom berikutnya. Ketemu lowongan lagi? Ulang dari awal.</p>
-            <p>Aku suka mencoba berbagai aplikasi. Kadang fitur yang kubutuhkan malah nggak ada. Kadang fiturnya banyak sekali, padahal aku cuma ingin mencatat lowongan tanpa mengetik ulang isinya.</p>
-            <p>Catatanku sudah digital. Kenapa bagian yang berulang itu nggak sekalian diotomatisasi?</p>
-            <p>Akhirnya aku bikin Lamarin. Dengan Gemini, aku bisa menempelkan teks lowongan, mengecek kolom yang terisi, lalu menyimpannya.</p>
-            <p lang="en"><strong>Digitize the mess. Automate the rest.</strong></p>
-            <p><a href="https://idanabdll.me">Wildan</a> · Pembuat Lamarin di <a href="https://vixelcreative.codes">Vixel Creative</a></p>
-          </div>
-          <div class="contoh" id="simulasi">
-            <p class="label">Simulasi · Data fiktif</p>
-            <h3>Dari satu teks ke empat kolom</h3>
-            <p class="iklan">Studio Pagi membuka posisi Desainer Grafis di Surabaya. Gaji Rp5 juta per bulan.</p>
-            <dl>
-              <div><dt>Perusahaan</dt><dd>Studio Pagi</dd></div>
-              <div><dt>Posisi</dt><dd>Desainer Grafis</dd></div>
-              <div><dt>Lokasi</dt><dd>Surabaya</dd></div>
-              <div><dt>Gaji bulanan</dt><dd>Rp5.000.000</dd></div>
-            </dl>
-            <button class="tombol tombol-lime" type="button" hidden>Coba isi otomatis</button>
-            <small role="status">Contoh ini tidak menggunakan AI.</small>
-          </div>
-        </div>
-        <div class="bungkus masukan" id="masukan">
-          <div>
-            <h3>Apa yang masih bikin kamu ribet?</h3>
-            <p>Punya ide yang juga berguna buat pencari kerja lain? Ceritakan di sini. Aku akan mempertimbangkannya untuk versi publik, tapi belum bisa menjanjikan kapan fitur itu tersedia.</p>
-            <p>Butuh fitur khusus untukmu? <a href="#custom">Diskusikan jasa kustomisasi</a>.</p>
-          </div>
-          <form id="usul" autocomplete="off" hidden>
-            <label for="jenis">Topik</label>
-            <select id="jenis">
-              <option>Usulan fitur baru</option>
-              <option>Perbaikan fitur</option>
-              <option>Kendala penggunaan</option>
-              <option>Ide lain</option>
-            </select>
-            <label for="ide">Ceritakan situasinya</label>
-            <textarea id="ide" rows="3" required maxlength="600" placeholder="Aku sering kesulitan saat…"></textarea>
-            <small>Hindari data pribadi dan kunci API. Tombol ini membuka draf di WhatsApp. Kamu yang menentukan kapan mengirimnya.</small>
-            <button class="tombol tombol-biru">Usulkan lewat WhatsApp</button>
-          </form>
-          <noscript><a href="https://wa.me/6282232053253?text=Halo%20Wildan%2C%20aku%20punya%20ide%20untuk%20Lamarin.">Usulkan lewat WhatsApp</a></noscript>
-        </div>
-      </section>
-
-      <section id="mulai" aria-labelledby="judul-ajakan">
-        <div class="bungkus">
-          <div class="ajakan muncul">
-            <h2 id="judul-ajakan">Lihat sendiri dulu, tanpa daftar</h2>
-            <p>Coba tambah lamaran, ganti tahap, dan buat jadwal di demo Lite. Perubahan hilang saat dimuat ulang.</p>
-            <div class="aksi">
-              <a class="tombol tombol-lime tombol-besar" href="lite/?demo=1">Coba demo</a>
-              <a class="tombol tombol-garis-terang" href="#cara">Pilih cara pasang</a>
-            </div>
-          </div>
-        </div>
+      <aside class="bungkus pindah" id="masukan">
+        <div><h3>Apa yang masih bikin kamu ribet?</h3><p>Ceritakan idemu untuk versi publik Lamarin.</p></div>
+        <a href="tentang/#masukan">Usulkan fitur →</a>
+      </aside>
+      <section id="mulai">
+        <h2>Mulai dengan satu lamaran.</h2>
+        <a class="tombol tombol-biru" href="lite/">Pakai Lite gratis →</a>
       </section>
     </main>
 
@@ -572,16 +415,16 @@
       <div class="bungkus">
         <div class="kaki-grid">
           <div class="kaki-merek">
-            <a class="merek" href="/"><img src="img/icon.svg" alt="" width="40" height="40" />Lamarin</a>
+            <a class="merek" href="./"><img src="img/icon.svg" alt="" width="40" height="40" />Lamarin</a>
             <p>Pencatat lamaran kerja pribadi, gratis dan open source.</p>
           </div>
           <div>
             <p class="kaki-judul">Aplikasi</p>
             <ul>
               <li><a href="lite/?demo=1">Coba demo</a></li>
-              <li><a href="#bandingkan">Bandingkan versi</a></li>
+              <li><a href="bandingkan/">Bandingkan versi</a></li>
               <li><a href="lite/">Lamarin Lite</a></li>
-              <li><a href="#alat">Alat gratis</a></li>
+              <li><a href="tools/">Alat gratis</a></li>
               <li><a href="#fitur">Fitur</a></li>
               <li><a href="#tampilan">Tampilan</a></li>
             </ul>
@@ -599,10 +442,17 @@
             <ul>
               <li><a href="pembaruan/">Riwayat pembaruan</a></li>
               <li><a href="pembaruan/#rencana">Rencana fitur</a></li>
-              <li><a href="#cerita">Cerita Lamarin</a></li>
-              <li><a href="#masukan">Usulkan fitur</a></li>
+              <li><a href="tentang/">Cerita Lamarin</a></li>
+              <li><a href="tentang/#masukan">Usulkan fitur</a></li>
               <li><a href="#faq">FAQ</a></li>
               <li><a href="panduan/#ai">Cara pasang AI</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="kaki-judul">Legal</p>
+            <ul>
+              <li><a href="privasi/">Kebijakan privasi</a></li>
+              <li><a href="syarat/">Syarat penggunaan</a></li>
               <li><a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/LICENSE" rel="noopener">Lisensi MIT</a></li>
             </ul>
           </div>
@@ -612,7 +462,6 @@
           <p>&copy; 2026 Lamarin</p>
         </div>
       </div>
-      <p class="kaki-besar" aria-hidden="true">Lamarin</p>
     </footer>
     <script src="gerak.js" defer></script>
   </body>

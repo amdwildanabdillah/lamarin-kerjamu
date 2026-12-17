@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandingkan Lite dan Full | Lamarin</title>
+  <meta name="description" content="Pilih versi Lamarin berdasarkan perangkat, fitur, dan cara menyimpan data.">
+  <link rel="canonical" href="https://lamarin.vixelcreative.codes/bandingkan/">
+  <link rel="icon" href="../img/icon.svg">
+  <link rel="stylesheet" href="../gaya.css">
+  <script src="kuis.js" defer></script>
+</head>
+<body class="sub">
+  <nav class="nav" aria-label="Utama"><div class="nav-pil">
+    <a class="merek" href="../"><img src="../img/icon.svg" width="34" height="34" alt="">Lamarin</a>
+    <a class="tombol tombol-kecil tombol-biru" href="../lite/">Mulai gratis ↗</a>
+  </div></nav>
+  <main>
+    <section id="cara" aria-labelledby="judul-cara">
+      <div class="bungkus">
+        <p class="label muncul">Cara pasang</p>
+        <div id="bandingkan">
+          <h1 id="judul-cara" class="judul-bagian">Lamarin Lite atau Full?</h1>
+          <p class="pengantar">Keduanya gratis untuk dipasang sendiri. Kamu bisa mencatat lamaran, mengubah tahap, dan memantau jadwal di HP.</p>
+          <div class="beda">
+            <article>
+              <h3>Lite</h3>
+              <p><strong>Pilih kalau</strong> kamu ingin langsung mencatat dari satu perangkat, bahkan saat sinyal putus.</p>
+              <p><strong>Perlu diingat</strong> · Tanpa login, siapa pun yang memakai profil browser yang sama bisa melihat catatanmu. Kalau HP hilang atau data situs dihapus, kamu perlu cadangan JSON untuk memulihkannya.</p>
+              <a href="../lite/">Buka Lite →</a>
+            </article>
+            <article>
+              <h3>Full · Versi lengkap</h3>
+              <p><strong>Pilih kalau</strong> kamu mencari lowongan di HP, melamar lewat laptop, dan ingin melacak CV yang kamu kirim.</p>
+              <p><strong>Perlu diingat</strong> · Siapkan waktu sekitar satu jam untuk pemasangan. Kamu mengelola akun dan pembaruan sendiri. AI, kalender Google, dan pengingat perlu pengaturan tambahan.</p>
+              <a href="../#versi-lengkap">Lihat cara pasang →</a>
+            </article>
+          </div>
+          <details class="pemilih rincian" open>
+            <summary>Bandingkan fitur satu per satu</summary>
+            <table aria-label="Perbandingan fitur Lamarin Lite dan versi lengkap">
+              <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Lite</th><th scope="col">Versi lengkap</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Mulai pakai</th><td>Langsung buka di browser pribadi. Tanpa akun.</td><td>Siapkan GitHub, Supabase, dan Vercel. Masuk dengan satu email.</td></tr>
+              <tr><th scope="row">Penyimpanan</th><td>Di browser dan perangkat yang kamu pakai.</td><td>Di Supabase milikmu. Data yang sama bisa dibuka dari HP dan laptop.</td></tr>
+              <tr><th scope="row">Tanpa internet</th><td>Bisa membaca dan mengedit setelah Lite siap offline.</td><td>Bisa membaca halaman yang sudah tersimpan. Perubahan perlu internet.</td></tr>
+              <tr><th scope="row">Mencatat lowongan</th><td>Isi sendiri posisi, perusahaan, dan catatan.</td><td>Isi manual atau gunakan Gemini untuk membaca teks dan tautan lowongan.</td></tr>
+              <tr><th scope="row">Status dan statistik</th><td>12 tahap dan ringkasan jumlah lamaran serta tingkat respons.</td><td>Tambah status sendiri, lihat riwayat dan bandingkan respons per sumber.</td></tr>
+              <tr><th scope="row">Jadwal</th><td>Satu jadwal per lamaran, tanpa notifikasi.</td><td>Beberapa jadwal per lamaran. Notifikasi dan Google Calendar bisa diaktifkan.</td></tr>
+              <tr><th scope="row">Pesan dan CV</th><td>Draf pesan follow-up. Tautan CV bisa ditulis di catatan.</td><td>Template pesan dan catatan versi CV yang dikirim ke tiap perusahaan.</td></tr>
+              <tr><th scope="row">Pindah perangkat</th><td>Ekspor JSON lalu pulihkan di Lite tujuan. Keduanya tidak tersinkron otomatis.</td><td>Masuk di perangkat lain dengan akun yang sama.</td></tr>
+              <tr><th scope="row">Ekspor</th><td>CSV untuk spreadsheet dan JSON untuk cadangan Lite.</td><td>CSV untuk daftar lamaran. Belum bisa memulihkan JSON Lite langsung.</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p class="pengantar"><strong>Mau coba dulu?</strong> Di <a href="../lite/?demo=1">demo Lite</a>, perubahan hilang saat halaman dimuat ulang. Di <a href="https://demo-lamarin.vixelcreative.codes">demo versi lengkap</a>, kamu hanya bisa melihat data contoh. Gunakan versi pilihanmu untuk mencatat lamaran sungguhan.</p>
+        </div>
+        <details id="pilih" class="pemilih" hidden>
+          <summary>Bingung pilih yang mana? Jawab tiga pertanyaan</summary>
+          <form id="kuis">
+            <label>Perangkat yang tersedia
+              <select id="perangkat"><option>HP saja</option><option>HP dan komputer</option><option>Komputer saja</option></select>
+            </label>
+            <label>Fitur yang paling kamu butuhkan
+              <select id="butuh"><option>Catatan dan jadwal lokal</option><option>Sinkronisasi HP dan laptop</option><option>Isi otomatis dengan AI</option><option>Notifikasi harian</option><option>Fitur khusus</option></select>
+            </label>
+            <label>Seberapa familier kamu dengan GitHub?
+              <select id="terbiasa"><option>Belum pernah pakai</option><option>Bisa mengikuti panduan sendiri</option></select>
+            </label>
+            <button class="tombol tombol-biru">Lihat saran</button>
+          </form>
+          <div id="rekomendasi" role="status"></div>
+        </details>
+        <article class="pesanan lite">
+          <div>
+            <h3>Lamarin Lite · Gratis</h3>
+            <p>Buka Lite dari browser atau pasang di hosting sendiri. Untuk berpindah alamat, ekspor JSON dulu. Cadangan ini hanya bisa dipulihkan di Lite.</p>
+            <p><a href="../lamarin-lite.zip" download>Unduh ZIP untuk hosting sendiri</a> · <a href="../panduan/#lite">Panduan Lite</a></p>
+          </div>
+          <a class="tombol tombol-lime" href="../lite/">Buka Lite</a>
+        </article>
+        <p class="pengantar"><a href="../panduan/">Panduan Full</a> · <a href="../#bantuan">Bantuan pemasangan</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../">Beranda</a> · <a href="../privasi/">Kebijakan privasi</a> · <a href="../syarat/">Syarat penggunaan</a></footer>
+</body>
+</html>

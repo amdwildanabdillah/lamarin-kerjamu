@@ -4,7 +4,7 @@
 
 ## Memilih versi
 
-- Bandingkan fitur dan keterbatasan: https://lamarin.vixelcreative.codes/#bandingkan
+- Bandingkan fitur dan keterbatasan: https://lamarin.vixelcreative.codes/bandingkan/
 - Lite cocok untuk satu browser pribadi tanpa login. Setelah siap offline, data bisa diubah tanpa internet. Jika data situs dihapus atau perangkat hilang, pemulihan memerlukan cadangan JSON Lite.
 - Versi lengkap perlu pemasangan dan login, bisa diakses dari beberapa perangkat, dan memerlukan internet untuk menyimpan perubahan. Belum ada impor langsung JSON Lite ke versi lengkap.
 - Demo Lite kembali ke data fiktif saat dimuat ulang. Demo versi lengkap hanya untuk dilihat.

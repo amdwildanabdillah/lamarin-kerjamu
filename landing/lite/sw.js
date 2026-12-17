@@ -1,6 +1,6 @@
 // Simpan hanya berkas statis di folder Lite. Data lamaran tidak masuk cache.
 const prefix = 'lamarin-lite:' + self.registration.scope + ':'
-const versi = prefix + '1'
+const versi = prefix + '2'
 const aset = ['./', './index.html', './lite.css', './lite.js', './app.webmanifest', './icon-192.png', './icon-512.png']
 const urls = aset.map(path => new URL(path, self.registration.scope).href)
 self.addEventListener('install', e => {

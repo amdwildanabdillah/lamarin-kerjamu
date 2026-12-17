@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerita di balik Lamarin | Lamarin</title>
+  <meta name="description" content="Kenali pembuat Lamarin, coba simulasi pengisian lowongan, dan usulkan fitur.">
+  <link rel="canonical" href="https://lamarin.vixelcreative.codes/tentang/">
+  <link rel="icon" href="../img/icon.svg">
+  <link rel="stylesheet" href="../gaya.css">
+  <script src="cerita.js" defer></script>
+</head>
+<body class="sub">
+  <nav class="nav" aria-label="Utama"><div class="nav-pil">
+    <a class="merek" href="../"><img src="../img/icon.svg" width="34" height="34" alt="">Lamarin</a>
+    <a class="tombol tombol-kecil tombol-biru" href="../lite/">Mulai gratis ↗</a>
+  </div></nav>
+  <main>
+    <section id="cerita" aria-labelledby="judul-cerita">
+      <div class="bungkus kisah">
+        <div>
+          <p class="label">Di balik Lamarin</p>
+          <h1 id="judul-cerita" class="judul-bagian">Awalnya cuma malas ngisi spreadsheet.</h1>
+          <p>Aku dulu mencari lowongan satu per satu. Begitu ketemu yang cocok, aku buka Google Sheets. Ketik nama perusahaan, posisi, lokasi, lanjut ke kolom berikutnya. Ketemu lowongan lagi? Ulang dari awal.</p>
+          <p>Aku suka mencoba berbagai aplikasi. Kadang fitur yang kubutuhkan malah nggak ada. Kadang fiturnya banyak sekali, padahal aku cuma ingin mencatat lowongan tanpa mengetik ulang isinya.</p>
+          <p>Catatanku sudah digital. Kenapa bagian yang berulang itu nggak sekalian diotomatisasi?</p>
+          <p>Akhirnya aku bikin Lamarin. Dengan Gemini, aku bisa menempelkan teks lowongan, mengecek kolom yang terisi, lalu menyimpannya.</p>
+          <p lang="en"><strong>Digitize the mess. Automate the rest.</strong></p>
+          <p><a href="https://idanabdll.me">Wildan</a> · Pembuat Lamarin di <a href="https://vixelcreative.codes">Vixel Creative</a></p>
+        </div>
+        <div class="contoh" id="simulasi">
+          <p class="label">Simulasi · Data fiktif</p>
+          <h3>Dari satu teks ke empat kolom</h3>
+          <p class="iklan">Studio Pagi membuka posisi Desainer Grafis di Surabaya. Gaji Rp5 juta per bulan.</p>
+          <dl>
+            <div><dt>Perusahaan</dt><dd>Studio Pagi</dd></div>
+            <div><dt>Posisi</dt><dd>Desainer Grafis</dd></div>
+            <div><dt>Lokasi</dt><dd>Surabaya</dd></div>
+            <div><dt>Gaji bulanan</dt><dd>Rp5.000.000</dd></div>
+          </dl>
+          <button class="tombol tombol-lime" type="button" hidden>Coba isi otomatis</button>
+          <small role="status">Contoh ini tidak menggunakan AI.</small>
+        </div>
+      </div>
+      <div class="bungkus masukan" id="masukan">
+        <div>
+          <h3>Apa yang masih bikin kamu ribet?</h3>
+          <p>Punya ide yang juga berguna buat pencari kerja lain? Ceritakan di sini. Aku akan mempertimbangkannya untuk versi publik, tapi belum bisa menjanjikan kapan fitur itu tersedia.</p>
+          <p>Butuh fitur khusus untukmu? <a href="../#custom">Diskusikan jasa kustomisasi</a>.</p>
+        </div>
+        <form id="usul" autocomplete="off" hidden>
+          <label for="jenis">Topik</label>
+          <select id="jenis">
+            <option>Usulan fitur baru</option>
+            <option>Perbaikan fitur</option>
+            <option>Kendala penggunaan</option>
+            <option>Ide lain</option>
+          </select>
+          <label for="ide">Ceritakan situasinya</label>
+          <textarea id="ide" rows="3" required maxlength="600" placeholder="Aku sering kesulitan saat…"></textarea>
+          <small>Hindari data pribadi dan kunci API. Saat draf dibuka, teks masuk ke tautan WhatsApp. Kamu yang memilih kapan mengirim pesan. <a href="../privasi/">Kebijakan privasi</a></small>
+          <button class="tombol tombol-biru">Usulkan lewat WhatsApp</button>
+        </form>
+        <noscript><a href="https://wa.me/6282232053253?text=Halo%20Wildan%2C%20aku%20punya%20ide%20untuk%20Lamarin.">Usulkan lewat WhatsApp</a></noscript>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../">Beranda</a> · <a href="../privasi/">Kebijakan privasi</a> · <a href="../syarat/">Syarat penggunaan</a></footer>
+</body>
+</html>
