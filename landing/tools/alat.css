@@ -26,3 +26,5 @@ small { display: block; color: var(--muted); margin-top: 1rem; }
 .lanjut p { margin-top: .5rem; }
 footer { padding: 2rem .25rem; }
 footer a { color: #09662d; font-weight: 700; }
+#unduh:not([hidden]) { display: inline-block; }
+#hasil { overflow-wrap: anywhere; }

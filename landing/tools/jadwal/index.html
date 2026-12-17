@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat jadwal interview dan follow-up gratis | Lamarin</title>
+  <meta name="description" content="Pilih waktu wawancara atau hitung tanggal tindak lanjut. Unduh jadwal dalam format kalender (.ics) tanpa login.">
+  <link rel="canonical" href="https://lamarin.vixelcreative.codes/tools/jadwal/">
+  <link rel="icon" href="../../img/icon.svg">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="stylesheet" href="../../gaya.css">
+  <link rel="stylesheet" href="../alat.css">
+  <script src="jadwal.js" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Utama">
+    <div class="nav-pil">
+      <a class="merek" href="../../"><img src="../../img/icon.svg" width="34" height="34" alt="">Lamarin</a>
+      <div class="atas-aksi"><a class="tombol tombol-kecil tombol-lime" href="../../#alat">Semua alat</a></div>
+    </div>
+  </nav>
+  <main class="bungkus">
+    <p class="label">Gratis · Tanpa daftar</p>
+    <h1>Jadwal interview dan follow-up</h1>
+    <p class="pengantar">Pilih waktu wawancara atau hitung tanggal tindak lanjut. Unduh jadwal dalam format kalender (.ics) tanpa login.</p>
+    <noscript>Aktifkan JavaScript untuk memakai alat ini.</noscript>
+    <form id="alat-kerja" autocomplete="off">
+      <div class="isian">
+        <h2>Susun agenda</h2>
+        <div class="kolom">
+          <label for="jenis">Kegiatan</label>
+          <select id="jenis"><option>Follow-up</option><option>Interview</option><option>Tes</option></select>
+          <label for="nama">Perusahaan atau posisi</label>
+          <input id="nama" maxlength="100" required placeholder="Studio Pagi">
+          <label for="tanggal" id="label">Tanggal melamar</label>
+          <input id="tanggal" type="date" required min="1900-01-01" max="9998-12-31">
+          <div id="jeda">
+            <label for="hari">Berapa hari kemudian?</label>
+            <input type="number" id="hari" min="0" max="365" value="7" required>
+          </div>
+          <label for="jam">Jam di perangkatmu</label>
+          <input type="time" id="jam" required value="09:00">
+          <label for="durasi">Durasi dalam menit</label>
+          <input type="number" id="durasi" required min="1" max="1440" value="30">
+        </div>
+        <div class="aksi"><button type="submit" class="tombol tombol-biru">Buat jadwal</button></div>
+        <small>Data hanya diproses di browser. Periksa zona waktu perangkatmu sebelum membuat jadwal.</small>
+      </div>
+      <div class="hasil" tabindex="-1">
+        <h2>Agenda kamu</h2>
+        <p id="hasil" role="status">Setelah mengisi formulir, cek tanggal dan jam di sini.</p>
+        <a class="salin" id="unduh" download="agenda-lamarin.ics" hidden>Unduh kalender (.ics)</a>
+        <p>Buka berkas dengan aplikasi kalender, lalu simpan acaranya. Untuk follow-up, utamakan jadwal yang sudah disampaikan rekruter.</p>
+      </div>
+    </form>
+    <div class="lanjut">
+      <div>
+        <h2>Ingat lamaran mana yang perlu ditindaklanjuti</h2>
+        <p>Catat posisi, jadwal, dan riwayat pesan di Lamarin.</p>
+      </div>
+      <a class="tombol tombol-lime" href="../../lite/?demo=1">Coba demo</a>
+    </div>
+    <footer>
+      <nav aria-label="Alat lainnya">
+        <a href="../lamaran-whatsapp/">Pesan lamaran WhatsApp</a>
+        <a href="../email-lamaran/">Email lamaran</a>
+        <a href="../follow-up-hr/">Follow-up HR</a>
+      </nav>
+      <a href="../../#masukan">Usulkan fitur</a>
+    </footer>
+  </main>
+</body>
+</html>
