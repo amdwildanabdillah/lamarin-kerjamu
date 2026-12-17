@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lamarin: Pencatat Lamaran Kerja Gratis dan Open Source</title>
     <meta name="description" content="Catat semua lamaran kerjamu di satu tempat: tahap, jadwal interview, kontak HR, dan versi CV. Pilih Lite di browser atau versi lengkap dengan Supabase milikmu." />
-    <meta name="theme-color" content="#0f8a3c" />
+    <meta name="theme-color" content="#08764d" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lamarin" />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:title" content="Lamarin: Semua Lamaran Kerjamu, Satu Tempat" />
-    <meta property="og:description" content="Pantau tahap lamaran, jadwal tes dan interview, serta ringkasan pagi di ponselmu. Gratis dan open source." />
+    <meta property="og:title" content="Lamarin | Lamaran banyak. Tetap terpantau." />
+    <meta property="og:description" content="Catat lamaran gratis di browser dengan Lite atau pasang Full untuk memakai AI, pengingat, dan sinkronisasi antarperangkat." />
     <meta property="og:url" content="https://lamarin.vixelcreative.codes/" />
     <meta property="og:image" content="https://lamarin.vixelcreative.codes/img/og.png" />
     <meta property="og:image:type" content="image/png" />
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Lamarin di komputer dan ponsel: daftar lamaran dan beranda" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lamarin: Semua Lamaran Kerjamu, Satu Tempat" />
-    <meta name="twitter:description" content="Pantau tahap lamaran, jadwal tes dan interview, serta ringkasan pagi di ponselmu. Gratis dan open source." />
+    <meta name="twitter:title" content="Lamarin | Lamaran banyak. Tetap terpantau." />
+    <meta name="twitter:description" content="Catat lamaran gratis di browser dengan Lite atau pasang Full untuk memakai AI, pengingat, dan sinkronisasi antarperangkat." />
     <meta name="twitter:image" content="https://lamarin.vixelcreative.codes/img/og.png" />
     <meta name="twitter:image:alt" content="Lamarin di komputer dan ponsel: daftar lamaran dan beranda" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -78,18 +78,18 @@
             "image": "https://lamarin.vixelcreative.codes/img/og.png",
             "screenshot": [
               "https://lamarin.vixelcreative.codes/img/komputer.webp",
-              "https://lamarin.vixelcreative.codes/img/beranda.webp"
+              "https://lamarin.vixelcreative.codes/img/beranda-terang.webp"
             ],
             "featureList": [
-              "Papan tahap lamaran",
+              "Papan tahap lamaran dan status kustom di Full",
               "Jadwal tes dan interview",
-              "Kontak rekruter: nama, peran, WhatsApp, email",
-              "Link Google Drive CV, portofolio, dan sertifikat",
+              "Kontak rekruter di Full",
+              "Tautan Google Drive untuk CV dan portofolio di Full",
               "Ringkasan pagi lewat notifikasi ponsel (opsional)",
               "Sinkron jadwal ke Google Calendar",
-              "Template pesan ke HR, termasuk surat lamaran siap salin",
+              "Draf pesan tindak lanjut ke HR",
               "Isi otomatis dari link atau teks lowongan (opsional, kunci Gemini sendiri)",
-              "Statistik"
+              "Statistik respons lamaran"
             ],
             "offers": {
               "@type": "Offer",
@@ -251,7 +251,7 @@
                 <div>Wawancara · Studio Pagi<small>Besok, pukul 10.00</small></div>
               </div>
             </figure>
-            <figure id="contoh-full" hidden><img src="img/komputer.webp" width="1200" height="750" alt="Daftar lamaran di Lamarin Full dengan data contoh"></figure>
+            <figure id="contoh-full" hidden><img src="img/komputer.webp" loading="lazy" width="1200" height="750" alt="Daftar lamaran di Lamarin Full dengan data contoh"></figure>
           </div>
           <div class="saklar" hidden role="group" aria-label="Pilih contoh versi">
             <button aria-controls="contoh-lite" aria-pressed="true">Lite</button>
@@ -270,7 +270,7 @@
           <div class="dua pilihan">
             <article>
               <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Lamarin Lite</h3>
-              <p>Langsung catat di satu perangkat, bahkan saat offline. Isi manual dan ekspor cadangan sebelum pindah HP atau menghapus data browser.</p>
+              <p>Catat manual di satu browser pribadi tanpa akun. Setelah siap offline, kamu bisa mengedit tanpa internet. Ekspor cadangan sebelum pindah HP atau menghapus data browser.</p>
               <div class="aksi"><a href="lite/">Buka Lite →</a><a href="panduan/#lite">Panduan Lite</a></div>
             </article>
             <article id="versi-lengkap">
@@ -279,7 +279,10 @@
               <div class="aksi"><a href="panduan/#akun">Pasang sendiri →</a><a href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20mau%20pakai%20Lamarin.%20Bisa%20bantu%20pasangkan%20di%20akun%20milikku%3F">Minta bantuan ↗</a></div>
             </article>
           </div>
-          <a class="banding" href="bandingkan/">Bandingkan semua fitur dan ikuti kuis singkat →</a>
+          <div class="banding" id="pilih">
+            <a href="bandingkan/">Bandingkan semua fitur →</a>
+            <a href="bandingkan/#pilih">Bantu aku memilih versi →</a>
+          </div>
         </div>
       </section>
 
@@ -289,11 +292,11 @@
           <h2>Dari simpan lowongan sampai wawancara</h2>
           <div class="manfaat">
             <h3>Tempel teks atau link lowongan</h3>
-            <p>Gemini bisa membantu mengisi kolom. Periksa hasilnya sebelum menyimpan. <a href="panduan/#ai">Cara mengaktifkan AI</a></p>
+            <p>Aktifkan Gemini dengan kunci milikmu untuk membantu mengisi kolom. Periksa hasilnya sebelum menyimpan. <a href="panduan/#ai">Cara mengaktifkan AI</a></p>
             <h3>Lihat perkembangan tiap lamaran</h3>
-            <p>Pindahkan tahap, simpan kontak rekruter dan tautan CV, lalu bandingkan respons dari tiap sumber lowongan.</p>
+            <p>Buat status sendiri di papan tahap. Simpan kontak rekruter dan tautan Google Drive untuk CV serta portofolio. Lihat statistik respons tiap sumber lowongan.</p>
             <h3>Ingat kapan harus menghubungi HR</h3>
-            <p>Aktifkan ringkasan pagi untuk jadwal dan tindak lanjut. Kamu juga bisa menyinkronkan jadwal ke Google Calendar.</p>
+            <p>Siapkan draf pesan ke HR dan aktifkan notifikasi pagi untuk jadwal serta tindak lanjut. Kamu juga bisa menyinkronkan jadwal ke Google Calendar.</p>
           </div>
           <a href="https://demo-lamarin.vixelcreative.codes">Lihat demo Full · Hanya baca ↗</a>
         </div>
@@ -317,7 +320,7 @@
         <div class="bungkus">
           <p class="label">Alat gratis</p>
           <h2 class="judul-bagian" id="judul-alat">Alat bantu cari kerja</h2>
-          <p class="pengantar">Susun pesan atau hitung respons lamaran langsung di browser. Tanpa daftar, tanpa memasang Lamarin.</p>
+          <p class="pengantar">Siapkan pesan WhatsApp, email lamaran, atau tindak lanjut ke HR langsung di browser tanpa daftar.</p>
           <div class="alat-grid">
             <a href="tools/lamaran-whatsapp/"><b>Lamaran WhatsApp</b><span>Kenalkan dirimu ke rekruter dalam pesan singkat.</span></a>
             <a href="tools/email-lamaran/"><b>Email lamaran</b><span>Siapkan subjek dan isi email untuk posisi incaranmu.</span></a>
@@ -345,11 +348,11 @@
       <section class="bungkus dua" id="cerita">
         <div>
           <p class="label">Di balik Lamarin</p>
-          <h2>Awalnya cuma malas ngisi spreadsheet.</h2>
+          <h2 id="masalah">Awalnya cuma malas ngisi spreadsheet.</h2>
           <p>Aku sudah mencatat lamaran secara digital. Tapi setiap ketemu lowongan baru, aku masih harus mengetik ulang satu per satu. Dari situ aku bikin Lamarin.</p>
-          <a href="tentang/">Baca cerita Wildan dan coba simulasi AI →</a>
+          <a id="simulasi" href="tentang/#simulasi">Coba simulasi isi otomatis →</a>
         </div>
-        <blockquote lang="en">Digitize the mess.<br>Automate the rest.<cite><a href="https://idanabdll.me">Wildan</a> · <a href="https://vixelcreative.codes">Vixel Creative</a></cite></blockquote>
+        <blockquote lang="en">Digitize the mess.<br>Automate the rest.<cite><a href="tentang/">Cerita Wildan</a> · <a href="https://vixelcreative.codes">Vixel Creative</a></cite></blockquote>
       </section>
 
       <section id="faq" aria-labelledby="judul-faq">
@@ -416,7 +419,7 @@
         <div class="kaki-grid">
           <div class="kaki-merek">
             <a class="merek" href="./"><img src="img/icon.svg" alt="" width="40" height="40" />Lamarin</a>
-            <p>Pencatat lamaran kerja pribadi, gratis dan open source.</p>
+            <p>Aplikasi web gratis dan open source untuk mencatat lamaran kerja pribadi.</p>
           </div>
           <div>
             <p class="kaki-judul">Aplikasi</p>
