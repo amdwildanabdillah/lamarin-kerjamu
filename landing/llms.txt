@@ -21,7 +21,13 @@
 - Dipasang sendiri (sekitar satu jam) lalu dibuka sebagai PWA dari browser. Cek panduan pembaruan sebelum Sync fork di GitHub.
 - Pemasangan mandiri gratis. Vixel Creative menawarkan bantuan pemasangan opsional dengan pembayaran seikhlasnya dan kustomisasi dengan biaya sesuai kebutuhan.
 
-## Tautan
+## Panduan dan informasi situs
+
+- Impor spreadsheet ke Full: https://lamarin.vixelcreative.codes/panduan/#impor
+- Kuis pemilihan versi: https://lamarin.vixelcreative.codes/bandingkan/#pilih
+- Kebijakan privasi: https://lamarin.vixelcreative.codes/privasi/
+- Syarat penggunaan: https://lamarin.vixelcreative.codes/syarat/
+- Usulan fitur: https://lamarin.vixelcreative.codes/tentang/#masukan
 
 - Pilihan pemasangan: https://lamarin.vixelcreative.codes/#cara
 - Situs: https://lamarin.vixelcreative.codes
@@ -32,12 +38,14 @@
 
 ## Alat gratis tanpa akun
 
+- Semua alat dan template: https://lamarin.vixelcreative.codes/tools/
+
 - Pesan lamaran WhatsApp: https://lamarin.vixelcreative.codes/tools/lamaran-whatsapp/
 - Email lamaran: https://lamarin.vixelcreative.codes/tools/email-lamaran/
 - Follow-up HR: https://lamarin.vixelcreative.codes/tools/follow-up-hr/
 - Tingkat respons: https://lamarin.vixelcreative.codes/tools/kalkulator-respons/
 
-Cerita pembuat dan usulan fitur melalui WhatsApp: https://lamarin.vixelcreative.codes/#cerita
+- Cerita pembuat: https://lamarin.vixelcreative.codes/tentang/
 
 ## Lite dan demo interaktif
 
