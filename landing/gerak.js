@@ -5,7 +5,11 @@ function aturMenu(terbuka) {
   menu.classList.toggle('terbuka', terbuka)
   buka.setAttribute('aria-expanded', String(terbuka))
 }
-buka.onclick = () => aturMenu(!menu.classList.contains('terbuka'))
+buka.onclick = () => {
+  const terbuka = !menu.classList.contains('terbuka')
+  aturMenu(terbuka)
+  if (terbuka) menu.querySelector('a').focus({ preventScroll: true })
+}
 document.addEventListener('click', event => {
   if (!buka.contains(event.target)) aturMenu(false)
 })
@@ -16,7 +20,7 @@ document.addEventListener('keydown', event => {
   }
 })
 document.querySelector('.nav').addEventListener('focusout', event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) aturMenu(false)
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) aturMenu(false)
 })
 
 const saklar = document.querySelector('.saklar')
@@ -50,7 +54,9 @@ function perbarui() {
     const r = item.getBoundingClientRect()
     return r.left + r.width / 2 >= awal && r.left + r.width / 2 <= awal + galeri.clientWidth
   })
-  const teks = terlihat.map(item => item.querySelector('figcaption').textContent).join(' · ')
+  const gambar = [...galeri.children]
+  const nomor = terlihat.map(item => gambar.indexOf(item) + 1)
+  const teks = nomor.length ? nomor.join('–') + ' dari ' + gambar.length : ''
   const status = kendali.querySelector('span')
   if (status.textContent !== teks) status.textContent = teks
 }
