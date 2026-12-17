@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lamarin.vixelcreative.codes/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://lamarin.vixelcreative.codes/img/komputer.webp</image:loc></image:image>
     <image:image><image:loc>https://lamarin.vixelcreative.codes/img/beranda.webp</image:loc></image:image>
     <image:image><image:loc>https://lamarin.vixelcreative.codes/img/lamaran.webp</image:loc></image:image>
@@ -10,4 +10,12 @@
     <image:image><image:loc>https://lamarin.vixelcreative.codes/img/kalender.webp</image:loc></image:image>
     <image:image><image:loc>https://lamarin.vixelcreative.codes/img/statistik.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://lamarin.vixelcreative.codes/panduan/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url><loc>https://lamarin.vixelcreative.codes/tools/lamaran-whatsapp/</loc></url>
+  <url><loc>https://lamarin.vixelcreative.codes/tools/email-lamaran/</loc></url>
+  <url><loc>https://lamarin.vixelcreative.codes/tools/follow-up-hr/</loc></url>
+  <url><loc>https://lamarin.vixelcreative.codes/tools/kalkulator-respons/</loc></url>
 </urlset>

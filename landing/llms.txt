@@ -9,11 +9,23 @@
 - Template pesan ke HR, termasuk surat lamaran singkat, siap disalin; aplikasi tidak pernah mengirim pesan sendiri.
 - Isi otomatis dari link atau teks lowongan dengan kunci Gemini milik pengguna (opsional).
 - Data tersimpan di database Supabase milik pengguna sendiri; hanya email yang diizinkan bisa masuk. Satu pemasangan untuk satu orang.
-- Dipasang sendiri (sekitar satu jam) lalu dibuka sebagai PWA dari browser. Versi baru: Sync fork di GitHub, lalu aplikasi menawarkan tombol Perbarui.
+- Dipasang sendiri (sekitar satu jam) lalu dibuka sebagai PWA dari browser. Cek panduan pembaruan sebelum Sync fork di GitHub.
+- Pemasangan mandiri gratis. Vixel Creative menawarkan bantuan pemasangan opsional dengan pembayaran seikhlasnya dan kustomisasi dengan biaya sesuai kebutuhan.
 
 ## Tautan
 
+- Pilihan pemasangan: https://lamarin.vixelcreative.codes/#cara
 - Situs: https://lamarin.vixelcreative.codes
 - Kode sumber: https://github.com/amdwildanabdillah/lamarin-kerjamu
-- Panduan pasang: https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md
-- Pembuat: Wildan (amdwildanabdillah), https://github.com/amdwildanabdillah, dibuat di Vixel Creative, https://vixelcreative.codes
+- Panduan pasang: https://lamarin.vixelcreative.codes/panduan/
+- Isi otomatis dengan Gemini: https://lamarin.vixelcreative.codes/panduan/#ai
+- Pembuat: Wildan (amdwildanabdillah), https://idanabdll.me, dibuat di Vixel Creative, https://vixelcreative.codes
+
+## Alat gratis tanpa akun
+
+- Pesan lamaran WhatsApp: https://lamarin.vixelcreative.codes/tools/lamaran-whatsapp/
+- Email lamaran: https://lamarin.vixelcreative.codes/tools/email-lamaran/
+- Follow-up HR: https://lamarin.vixelcreative.codes/tools/follow-up-hr/
+- Tingkat respons: https://lamarin.vixelcreative.codes/tools/kalkulator-respons/
+
+Cerita pembuat dan usulan fitur melalui WhatsApp: https://lamarin.vixelcreative.codes/#cerita

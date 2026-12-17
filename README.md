@@ -11,7 +11,7 @@ Semua datamu ada di **project Supabase milikmu sendiri**, bukan di server orang 
 
 Gratis dan terbuka (lisensi MIT).
 
-**[Coba demo](https://demo-lamarin.vixelcreative.codes)** (tanpa daftar, hanya bisa dilihat) · **[Situs](https://lamarin.vixelcreative.codes)**
+**[Coba demo](https://demo-lamarin.vixelcreative.codes)** (tanpa daftar, hanya bisa dilihat) · **[Pasang sendiri gratis](panduan/pasang-mandiri.md)** · **[Minta bantuan pemasangan](https://lamarin.vixelcreative.codes/#bantuan)** · **[Situs](https://lamarin.vixelcreative.codes)**
 
 <table>
   <tr>
@@ -62,6 +62,8 @@ Batasan yang perlu kamu ketahui sebelum memilih:
 | **Privat** | Login Google atau email dan sandi, dibatasi ke satu email. Row Level Security di semua tabel. |
 
 ## Cara pasang sendiri (gratis, sekitar satu jam)
+
+Kamu bisa mengikuti panduan gratis atau [minta bantuan Vixel Creative](https://lamarin.vixelcreative.codes/#bantuan) dengan membayar seikhlasnya. Aplikasi dan data tetap di akun milikmu. Untuk fitur tambahan atau tampilan khusus, [diskusikan kebutuhan dan biayanya](https://lamarin.vixelcreative.codes/#custom).
 
 ### Sebelum mulai, siapkan ini
 - [ ] **Akun Supabase** (gratis), tempat datamu disimpan.
