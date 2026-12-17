@@ -10,7 +10,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <>
       {demo ? (
         <div className="bg-primary/15 px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] text-center text-[12px] text-foreground md:pl-64">
-          Mode demo: data contoh, perubahan tidak disimpan.{" "}
+          Demo baca-saja.{" "}
+          <a href="https://lamarin.vixelcreative.codes/lite/?demo=1" className="font-semibold underline underline-offset-2">Coba tambah lamaran</a>{" · "}
           <a href="https://lamarin.vixelcreative.codes/#cara" className="font-semibold underline underline-offset-2">Mau punya Lamarin sendiri?</a>
         </div>
       ) : null}
