@@ -125,7 +125,15 @@
                 "name": "Apakah Lamarin gratis?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ya. Aplikasi dan kodenya gratis dengan lisensi MIT. Paket gratis Supabase dan Vercel cukup untuk pemakaian pribadi."
+                  "text": "Ya. Aplikasi, kode berlisensi MIT, dan panduan pemasangan gratis. Kalau kamu memilih bantuan pemasangan dari Vixel Creative, kamu bisa membayar seikhlasnya."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apa yang perlu kusiapkan kalau minta bantuan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Siapkan akses ke email dan akun GitHub, Supabase, serta Vercel milikmu. Kalau belum punya akun, kamu bisa minta panduan membuatnya. Masukkan sendiri sandi dan kode verifikasi. Jangan kirim keduanya lewat chat."
                 }
               },
               {
@@ -141,7 +149,7 @@
                 "name": "Apakah Lamarin aplikasi native?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, klik Sync fork di GitHub dulu; setelah Vercel selesai memasang ulang, aplikasi di HP menawarkan tombol Perbarui."
+                  "text": "Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, cek panduan pembaruan sebelum memilih Sync fork di GitHub. Setelah Vercel selesai memasang ulang, ketuk Perbarui di HP."
                 }
               },
               {
@@ -191,11 +199,12 @@
         <ul class="nav-tautan">
           <li><a href="#fitur">Fitur</a></li>
           <li><a href="#tampilan">Tampilan</a></li>
+          <li><a href="#alat">Alat gratis</a></li>
           <li><a href="#cara">Cara pasang</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <div class="atas-aksi">
-          <a class="tombol tombol-garis tombol-kecil" href="https://github.com/amdwildanabdillah/lamarin-kerjamu" rel="noopener">GitHub</a>
+          <a class="tombol tombol-garis tombol-kecil" href="panduan/">Panduan</a>
           <a class="tombol tombol-lime tombol-kecil" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
         </div>
       </div>
@@ -211,7 +220,7 @@
             <p class="slogan">Catat ke mana kamu melamar, sudah sampai tahap apa, kapan wawancaranya, dan siapa kontaknya.</p>
             <div class="aksi">
               <a class="tombol tombol-lime tombol-besar" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
-              <a class="tombol tombol-garis" href="#cara">Pasang sendiri gratis</a>
+              <a class="tombol tombol-garis" href="#cara">Punya Lamarin sendiri</a>
             </div>
             <p class="catatan">Demo tanpa daftar. Datanya fiktif dan hanya bisa dilihat.</p>
           </div>
@@ -333,28 +342,56 @@
         </div>
       </section>
 
+      <section id="alat" aria-labelledby="judul-alat">
+        <div class="bungkus">
+          <p class="label">Alat gratis</p>
+          <h2 class="judul-bagian" id="judul-alat">Lagi mau melamar ke mana?</h2>
+          <p class="pengantar">Susun pesan atau hitung respons lamaran langsung di browser. Tanpa daftar, tanpa memasang Lamarin.</p>
+          <div class="alat-grid">
+            <a href="tools/lamaran-whatsapp/"><b>Lamaran WhatsApp</b><span>Kenalkan dirimu ke rekruter dalam pesan singkat.</span></a>
+            <a href="tools/email-lamaran/"><b>Email lamaran</b><span>Siapkan subjek dan isi email untuk posisi incaranmu.</span></a>
+            <a href="tools/follow-up-hr/"><b>Follow-up HR</b><span>Tanyakan kabar setelah mengirim lamaran atau wawancara.</span></a>
+            <a href="tools/kalkulator-respons/"><b>Tingkat respons</b><span>Hitung berapa persen lamaran yang mendapat tanggapan.</span></a>
+          </div>
+          <p class="pengantar">Mau mencocokkan CV dengan lowongan dulu? <a href="https://beresincv.vixelcreative.codes/" rel="noopener">Coba BeresinCV ↗</a></p>
+        </div>
+      </section>
+
       <section id="cara" aria-labelledby="judul-cara">
         <div class="bungkus">
           <p class="label muncul">Cara pasang</p>
-          <h2 id="judul-cara" class="judul-bagian muncul">Pasang sendiri sekitar satu jam</h2>
-          <p class="pengantar muncul">Garis besarnya tiga tahap: siapkan database di Supabase, deploy ke Vercel, lalu pasang di HP. Langkah lengkapnya ada di panduan.</p>
-          <ol class="langkah" data-susun>
-            <li class="muncul">
-              <h3>Siapkan database</h3>
-              <p>Daftar Supabase, lalu tempel satu berkas <b>setup.sql</b> di SQL Editor.</p>
-            </li>
-            <li class="muncul">
-              <h3>Deploy ke Vercel</h3>
-              <p>Salin repo, hubungkan ke Vercel, dan isi beberapa variabel lingkungan.</p>
-            </li>
-            <li class="muncul">
-              <h3>Pasang dan mulai</h3>
-              <p>Buka di ponsel, pilih Tambahkan ke Layar Utama, lalu catat lamaran pertamamu.</p>
-            </li>
-          </ol>
-          <div class="aksi muncul" style="margin-top:2rem">
-            <a class="tombol tombol-biru" href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md" rel="noopener">Baca panduan pasang</a>
-            <a class="tombol tombol-garis" href="https://github.com/amdwildanabdillah/lamarin-kerjamu" rel="noopener">Lihat di GitHub</a>
+          <h2 id="judul-cara" class="judul-bagian muncul">Mau punya Lamarin sendiri?</h2>
+          <p class="pengantar muncul">Pasang sendiri atau minta bantuan Vixel Creative. Apa pun pilihanmu, aplikasi dan data lamaran tetap di akun milikmu.</p>
+          <div class="kartu-pilihan" data-susun>
+            <article class="kartu muncul">
+              <h3>Pasang sendiri</h3>
+              <p class="harga">Gratis</p>
+              <p>Siapkan laptop dan waktu sekitar satu jam. Ikuti langkahnya di browser, tanpa perlu mengetik perintah di terminal.</p>
+              <ul>
+                <li>Siapkan tempat penyimpanan data di Supabase.</li>
+                <li>Salin kode dari GitHub dan pasang di Vercel.</li>
+                <li>Buka Lamarin di HP dan tambahkan ke layar utama.</li>
+              </ul>
+              <a class="tombol tombol-garis" href="panduan/">Baca panduan gratis</a>
+            </article>
+            <article class="kartu vixel muncul" id="bantuan">
+              <h3>Pasang dengan bantuan</h3>
+              <p class="harga">Bayar seikhlasnya</p>
+              <p>Baru mulai atau sudah mencoba tapi macet? Vixel Creative bisa mendampingimu sampai Lamarin siap dipakai.</p>
+              <ul>
+                <li>Siapkan penyimpanan data di akunmu sendiri.</li>
+                <li>Atur akses masuk dengan emailmu.</li>
+                <li>Pasang di HP dan coba catat lamaran pertama.</li>
+              </ul>
+              <a class="tombol tombol-lime" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20mau%20pakai%20Lamarin.%20Bisa%20bantu%20pasangkan%20di%20akun%20milikku%3F">Minta bantuan via WhatsApp</a>
+            </article>
+          </div>
+          <div class="pesanan muncul" id="custom">
+            <div>
+              <h3>Butuh fitur atau tampilan khusus?</h3>
+              <p>Ceritakan idemu ke Vixel Creative. Biaya kustomisasi disepakati sesuai kebutuhan.</p>
+            </div>
+            <a class="tombol tombol-garis" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20ingin%20diskusi%20soal%20fitur%20atau%20tampilan%20khusus%20untuk%20Lamarin.">Diskusi via WhatsApp</a>
           </div>
         </div>
       </section>
@@ -364,8 +401,8 @@
           <div class="faq-kepala">
             <p class="label muncul">FAQ</p>
             <h2 id="judul-faq" class="judul-bagian muncul">Pertanyaan yang sering muncul</h2>
-            <p class="pengantar muncul">Ada pertanyaan lain? Buka isu di GitHub, nanti dijawab.</p>
-            <a class="tombol tombol-biru muncul" href="https://github.com/amdwildanabdillah/lamarin-kerjamu/issues" rel="noopener">Tanya di GitHub</a>
+            <p class="pengantar muncul">Masih ada yang bikin bingung? Tanya soal fitur, cara pasang, atau kebutuhan khusus lewat WhatsApp.</p>
+            <a class="tombol tombol-biru muncul" href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20tertarik%20dengan%20Lamarin.%20Boleh%20tanya-tanya%20dulu%3F">Tanya lewat WhatsApp</a>
           </div>
           <div class="faq" data-susun>
             <details class="muncul">
@@ -374,7 +411,11 @@
             </details>
             <details class="muncul">
               <summary>Apakah Lamarin gratis?</summary>
-              <p>Ya. Aplikasi dan kodenya gratis dengan lisensi MIT. Paket gratis Supabase dan Vercel cukup untuk pemakaian pribadi.</p>
+              <p>Ya. Aplikasi, kode berlisensi MIT, dan panduan pemasangan gratis. Kalau kamu memilih bantuan pemasangan dari Vixel Creative, kamu bisa membayar seikhlasnya.</p>
+            </details>
+            <details class="muncul">
+              <summary>Apa yang perlu kusiapkan kalau minta bantuan?</summary>
+              <p>Siapkan akses ke email dan akun GitHub, Supabase, serta Vercel milikmu. Kalau belum punya akun, kamu bisa minta panduan membuatnya. Masukkan sendiri sandi dan kode verifikasi. Jangan kirim keduanya lewat chat.</p>
             </details>
             <details class="muncul">
               <summary>Di mana data lamaranku disimpan?</summary>
@@ -382,7 +423,7 @@
             </details>
             <details class="muncul">
               <summary>Apakah Lamarin aplikasi native?</summary>
-              <p>Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, klik Sync fork di GitHub dulu; setelah Vercel selesai memasang ulang, aplikasi di HP menawarkan tombol Perbarui.</p>
+              <p>Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, cek panduan pembaruan sebelum memilih Sync fork di GitHub. Setelah Vercel selesai memasang ulang, ketuk Perbarui di HP.</p>
             </details>
             <details class="muncul">
               <summary>Apakah harus pakai AI?</summary>
@@ -404,6 +445,54 @@
         </div>
       </section>
 
+      <section id="cerita" aria-labelledby="judul-cerita">
+        <div class="bungkus kisah">
+          <div>
+            <p class="label">Di balik Lamarin</p>
+            <h2 id="judul-cerita" class="judul-bagian">Awalnya cuma malas ngisi spreadsheet.</h2>
+            <p>Aku dulu mencari lowongan satu per satu. Begitu ketemu yang cocok, aku buka Google Sheets. Ketik nama perusahaan, posisi, lokasi, lanjut ke kolom berikutnya. Ketemu lowongan lagi? Ulang dari awal.</p>
+            <p>Aku suka mencoba berbagai aplikasi. Kadang fitur yang kubutuhkan malah nggak ada. Kadang fiturnya banyak sekali, padahal aku cuma ingin mencatat lowongan tanpa mengetik ulang isinya.</p>
+            <p>Catatanku sudah digital. Kenapa bagian yang berulang itu nggak sekalian diotomatisasi?</p>
+            <p>Akhirnya aku bikin Lamarin. Dengan Gemini, aku bisa menempelkan teks lowongan, mengecek kolom yang terisi, lalu menyimpannya.</p>
+            <p><a href="https://idanabdll.me">Wildan</a> · Pembuat Lamarin di <a href="https://vixelcreative.codes">Vixel Creative</a></p>
+          </div>
+          <div class="contoh" id="simulasi">
+            <p class="label">Simulasi · Data fiktif</p>
+            <h3>Dari satu teks ke empat kolom</h3>
+            <p class="iklan">Studio Pagi membuka posisi Desainer Grafis di Surabaya. Gaji Rp5 juta per bulan.</p>
+            <dl>
+              <div><dt>Perusahaan</dt><dd>Studio Pagi</dd></div>
+              <div><dt>Posisi</dt><dd>Desainer Grafis</dd></div>
+              <div><dt>Lokasi</dt><dd>Surabaya</dd></div>
+              <div><dt>Gaji bulanan</dt><dd>Rp5.000.000</dd></div>
+            </dl>
+            <button class="tombol tombol-lime" type="button" hidden>Coba isi otomatis</button>
+            <small role="status">Contoh ini tidak menggunakan AI.</small>
+          </div>
+        </div>
+        <div class="bungkus masukan" id="masukan">
+          <div>
+            <h3>Apa yang masih bikin kamu ribet?</h3>
+            <p>Punya ide yang juga berguna buat pencari kerja lain? Ceritakan di sini. Aku akan mempertimbangkannya untuk versi publik, tapi belum bisa menjanjikan kapan fitur itu tersedia.</p>
+            <p>Butuh fitur khusus untukmu? <a href="#custom">Diskusikan jasa kustomisasi</a>.</p>
+          </div>
+          <form id="usul" autocomplete="off" hidden>
+            <label for="jenis">Topik</label>
+            <select id="jenis">
+              <option>Usulan fitur baru</option>
+              <option>Perbaikan fitur</option>
+              <option>Kendala penggunaan</option>
+              <option>Ide lain</option>
+            </select>
+            <label for="ide">Ceritakan situasinya</label>
+            <textarea id="ide" rows="3" required maxlength="600" placeholder="Aku sering kesulitan saat…"></textarea>
+            <small>Hindari data pribadi dan kunci API. Tombol ini membuka draf di WhatsApp. Kamu yang menentukan kapan mengirimnya.</small>
+            <button class="tombol tombol-biru">Usulkan lewat WhatsApp</button>
+          </form>
+          <noscript><a href="https://wa.me/6282232053253?text=Halo%20Wildan%2C%20aku%20punya%20ide%20untuk%20Lamarin.">Usulkan lewat WhatsApp</a></noscript>
+        </div>
+      </section>
+
       <section id="mulai" aria-labelledby="judul-ajakan">
         <div class="bungkus">
           <div class="ajakan muncul">
@@ -411,7 +500,7 @@
             <p>Klik Coba demo dan langsung masuk. Datanya contoh dan hanya bisa dilihat.</p>
             <div class="aksi">
               <a class="tombol tombol-lime tombol-besar" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
-              <a class="tombol tombol-garis-terang" href="https://github.com/amdwildanabdillah/lamarin-kerjamu" rel="noopener">Lihat di GitHub</a>
+              <a class="tombol tombol-garis-terang" href="#cara">Pilih cara pasang</a>
             </div>
           </div>
         </div>
@@ -429,28 +518,32 @@
             <p class="kaki-judul">Aplikasi</p>
             <ul>
               <li><a href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a></li>
+              <li><a href="#alat">Alat gratis</a></li>
               <li><a href="#fitur">Fitur</a></li>
               <li><a href="#tampilan">Tampilan</a></li>
             </ul>
           </div>
           <div>
-            <p class="kaki-judul">Kode</p>
+            <p class="kaki-judul">Bantuan</p>
             <ul>
               <li><a href="https://github.com/amdwildanabdillah/lamarin-kerjamu" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/panduan/pasang-mandiri.md" rel="noopener">Panduan pasang</a></li>
-              <li><a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/issues" rel="noopener">Lapor masalah</a></li>
+              <li><a href="panduan/">Panduan pasang</a></li>
+              <li><a href="https://wa.me/6282232053253?text=Halo%20Vixel%2C%20aku%20tertarik%20dengan%20Lamarin.%20Boleh%20tanya-tanya%20dulu%3F">Tanya via WhatsApp</a></li>
             </ul>
           </div>
           <div>
             <p class="kaki-judul">Lainnya</p>
             <ul>
+              <li><a href="#cerita">Cerita Lamarin</a></li>
+              <li><a href="#masukan">Usulkan fitur</a></li>
               <li><a href="#faq">FAQ</a></li>
+              <li><a href="panduan/#ai">Cara pasang AI</a></li>
               <li><a href="https://github.com/amdwildanabdillah/lamarin-kerjamu/blob/main/LICENSE" rel="noopener">Lisensi MIT</a></li>
             </ul>
           </div>
         </div>
         <div class="kaki-bawah">
-          <p>Proyek pribadi <a href="https://github.com/amdwildanabdillah" rel="noopener">Wildan (amdwildanabdillah)</a>, dibuat di <a href="https://vixelcreative.codes" rel="noopener">Vixel Creative</a></p>
+          <p>Proyek pribadi <a href="https://idanabdll.me" rel="noopener">Wildan</a>, dibuat di <a href="https://vixelcreative.codes" rel="noopener">Vixel Creative</a></p>
           <p>&copy; 2026 Lamarin</p>
         </div>
       </div>
