@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lamarin: Pencatat Lamaran Kerja Gratis dan Open Source</title>
-    <meta name="description" content="Catat semua lamaran kerjamu di satu tempat: tahap, jadwal interview, kontak HR, dan versi CV. Gratis, open source, data di Supabase milikmu." />
+    <meta name="description" content="Catat semua lamaran kerjamu di satu tempat: tahap, jadwal interview, kontak HR, dan versi CV. Pilih Lite di browser atau versi lengkap dengan Supabase milikmu." />
     <meta name="theme-color" content="#0f8a3c" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />
@@ -67,7 +67,7 @@
             "@id": "https://lamarin.vixelcreative.codes/#app",
             "name": "Lamarin",
             "url": "https://lamarin.vixelcreative.codes/",
-            "description": "Catat semua lamaran kerjamu di satu tempat: tahap, jadwal interview, kontak HR, dan versi CV. Gratis, open source, data di Supabase milikmu.",
+            "description": "Catat semua lamaran kerjamu di satu tempat: tahap, jadwal interview, kontak HR, dan versi CV. Pilih Lite di browser atau versi lengkap dengan Supabase milikmu.",
             "disambiguatingDescription": "Lamarin adalah aplikasi web gratis dan open source untuk mencatat dan memantau lamaran kerja pribadimu. Lamarin adalah proyek pribadi Wildan (amdwildanabdillah), dibuat di Vixel Creative. Lamarin bukan situs lowongan kerja atau penyalur kerja.",
             "applicationCategory": "BusinessApplication",
             "applicationSubCategory": "Pencatat lamaran kerja",
@@ -141,7 +141,7 @@
                 "name": "Di mana data lamaranku disimpan?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Di database Supabase milikmu sendiri. Hanya email yang kamu izinkan yang bisa masuk, dan tim Lamarin tidak punya akses ke datamu."
+                  "text": "Lite menyimpan data di browser pada perangkat ini. Siapa pun yang memakai profil browser yang sama bisa membukanya. Versi lengkap menyimpan data di Supabase milikmu dengan akses satu email."
                 }
               },
               {
@@ -149,7 +149,7 @@
                 "name": "Apakah Lamarin aplikasi native?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, cek panduan pembaruan sebelum memilih Sync fork di GitHub. Setelah Vercel selesai memasang ulang, ketuk Perbarui di HP."
+                  "text": "Kedua versi adalah aplikasi web. Kamu bisa membukanya di browser atau menambahkannya ke layar utama HP."
                 }
               },
               {
@@ -157,7 +157,7 @@
                 "name": "Apakah harus pakai AI?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Tidak. Fitur isi otomatis dari link atau teks lowongan hanya aktif kalau kamu memasang kunci Gemini sendiri. Tanpa itu, kamu tetap bisa mengisi data secara manual."
+                  "text": "Tidak. Lite memakai pengisian manual. Di versi lengkap, kamu bisa memilih isi manual atau mengaktifkan isi otomatis dengan kunci Gemini milikmu."
                 }
               },
               {
@@ -165,7 +165,7 @@
                 "name": "Bisakah Lamarin mengingatkan jadwal interview?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bisa, kalau notifikasi diaktifkan saat pasang. Tiap pagi ada ringkasan di HP: lamaran yang perlu follow-up, lowongan yang mau tutup, dan jadwal 36 jam ke depan. Jadwal juga bisa disinkronkan ke Google Calendar."
+                  "text": "Di versi lengkap, kamu bisa mengaktifkan notifikasi pagi untuk jadwal 36 jam ke depan dan menyinkronkan jadwal ke Google Calendar. Di Lite, buka tab Jadwal untuk melihatnya sendiri."
                 }
               },
               {
@@ -173,7 +173,7 @@
                 "name": "Bisa dipakai bareng teman?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Satu pemasangan untuk satu orang. Kalau temanmu mau pakai, dia pasang Lamarin sendiri di akun Supabase dan Vercel-nya, jadi datanya benar-benar miliknya."
+                  "text": "Lamarin dirancang untuk satu orang. Temanmu bisa membuka Lite di browser pribadinya atau memasang versi lengkap di akunnya sendiri."
                 }
               },
               {
@@ -181,7 +181,7 @@
                 "name": "Bisa dicoba tanpa daftar?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bisa. Demo Lamarin hanya bisa dibaca dan berisi data fiktif."
+                  "text": "Bisa. Di demo Lite, kamu bisa mengubah data fiktif sampai halaman dimuat ulang. Demo versi lengkap hanya bisa dibaca."
                 }
               }
             ]
@@ -205,7 +205,7 @@
         </ul>
         <div class="atas-aksi">
           <a class="tombol tombol-garis tombol-kecil" href="panduan/">Panduan</a>
-          <a class="tombol tombol-lime tombol-kecil" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
+          <a class="tombol tombol-lime tombol-kecil" href="lite/?demo=1">Coba demo</a>
         </div>
       </div>
     </nav>
@@ -217,12 +217,12 @@
           <div class="hero-teks">
             <p class="lencana"><img src="img/icon.svg" alt="" width="22" height="22" />Gratis dan open source</p>
             <h1>Semua lamaran kerjamu, satu tempat</h1>
-            <p class="slogan">Catat ke mana kamu melamar, sudah sampai tahap apa, kapan wawancaranya, dan siapa kontaknya.</p>
+            <p class="slogan">Catat lamaran dan jadwal wawancara di satu HP dengan Lite, atau pakai versi lengkap untuk melanjutkan dari laptop.</p>
             <div class="aksi">
-              <a class="tombol tombol-lime tombol-besar" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
-              <a class="tombol tombol-garis" href="#cara">Punya Lamarin sendiri</a>
+              <a class="tombol tombol-lime tombol-besar" href="lite/?demo=1">Coba demo</a>
+              <a class="tombol tombol-garis" href="#bandingkan">Bandingkan versi</a>
             </div>
-            <p class="catatan">Demo tanpa daftar. Datanya fiktif dan hanya bisa dilihat.</p>
+            <p class="catatan">Demo Lite tanpa daftar. Coba ubah data fiktif, lalu muat ulang untuk mengulang.</p>
           </div>
           <div class="panggung">
             <figure class="laptop">
@@ -231,8 +231,8 @@
             <figure class="ponsel">
               <img src="img/beranda.webp" alt="Beranda Lamarin di ponsel" width="480" height="1039" fetchpriority="high" />
             </figure>
-            <p class="cip cip-a">Ringkasan tiap pagi</p>
-            <p class="cip cip-b">Datamu, akunmu</p>
+            <p class="cip cip-a">Pengingat di versi lengkap</p>
+            <p class="cip cip-b">Data milikmu</p>
           </div>
         </div>
       </div>
@@ -240,9 +240,9 @@
 
     <ul class="bukti" aria-label="Ringkasan">
       <li>Gratis, kode terbuka (MIT)</li>
-      <li>Data di Supabase milikmu</li>
-      <li>Notifikasi ke ponsel</li>
-      <li>Sinkron ke Google Calendar</li>
+      <li>Data di perangkat atau Supabase</li>
+      <li>Bisa dipasang di HP</li>
+      <li>Ekspor lamaran ke CSV</li>
     </ul>
 
     <main id="isi">
@@ -279,7 +279,7 @@
       <section id="fitur" aria-labelledby="judul-fitur">
         <div class="bungkus">
           <p class="label muncul">Fitur</p>
-          <h2 id="judul-fitur" class="judul-bagian muncul">Yang kamu butuhkan, tanpa yang tidak perlu</h2>
+          <h2 id="judul-fitur" class="judul-bagian muncul">Fitur Lamarin versi lengkap</h2>
           <ul class="fitur" data-susun>
             <li class="muncul">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1" /><rect x="10" y="4" width="5" height="10" rx="1" /><rect x="17" y="4" width="4" height="6" rx="1" /></svg>
@@ -330,7 +330,7 @@
       <section id="tampilan" class="putih" aria-labelledby="judul-tampilan">
         <div class="bungkus">
           <p class="label muncul">Tampilan</p>
-          <h2 id="judul-tampilan" class="judul-bagian muncul">Sekilas di ponselmu</h2>
+          <h2 id="judul-tampilan" class="judul-bagian muncul">Versi lengkap di ponselmu</h2>
           <p class="pengantar muncul">Semua gambar memakai data contoh fiktif. Tersedia tema gelap dan terang.</p>
           <ul class="galeri" data-susun>
             <li class="muncul"><figure><div class="bingkai"><img src="img/lamaran.webp" alt="Daftar lamaran" width="480" height="1039" loading="lazy" /></div><figcaption>Daftar lamaran</figcaption></figure></li>
@@ -353,6 +353,7 @@
             <a href="tools/follow-up-hr/"><b>Follow-up HR</b><span>Tanyakan kabar setelah mengirim lamaran atau wawancara.</span></a>
             <a href="tools/kalkulator-respons/"><b>Tingkat respons</b><span>Hitung berapa persen lamaran yang mendapat tanggapan.</span></a>
           </div>
+          <p class="pengantar"><a href="tools/jadwal/">Buat jadwal interview atau follow-up</a> · <a href="template/lamaran.csv" download>Unduh template spreadsheet</a></p>
           <p class="pengantar">Mau mencocokkan CV dengan lowongan dulu? <a href="https://beresincv.vixelcreative.codes/" rel="noopener">Coba BeresinCV ↗</a></p>
         </div>
       </section>
@@ -360,8 +361,67 @@
       <section id="cara" aria-labelledby="judul-cara">
         <div class="bungkus">
           <p class="label muncul">Cara pasang</p>
-          <h2 id="judul-cara" class="judul-bagian muncul">Mau punya Lamarin sendiri?</h2>
-          <p class="pengantar muncul">Pasang sendiri atau minta bantuan Vixel Creative. Apa pun pilihanmu, aplikasi dan data lamaran tetap di akun milikmu.</p>
+          <div id="bandingkan">
+            <h2 id="judul-cara" class="judul-bagian">Lite atau versi lengkap?</h2>
+            <p class="pengantar">Keduanya gratis untuk dipasang sendiri. Kamu bisa mencatat lamaran, mengubah tahap, dan memantau jadwal di HP.</p>
+            <div class="beda">
+              <article>
+                <h3>Lite</h3>
+                <p><strong>Pilih kalau</strong> kamu ingin langsung mencatat dari satu perangkat, bahkan saat sinyal putus.</p>
+                <p><strong>Perlu diingat</strong> · Tanpa login, siapa pun yang memakai profil browser yang sama bisa melihat catatanmu. Kalau HP hilang atau data situs dihapus, kamu perlu cadangan JSON untuk memulihkannya.</p>
+                <a href="lite/">Buka Lite →</a>
+              </article>
+              <article>
+                <h3>Versi lengkap</h3>
+                <p><strong>Pilih kalau</strong> kamu mencari lowongan di HP, melamar lewat laptop, dan ingin melacak CV yang kamu kirim.</p>
+                <p><strong>Perlu diingat</strong> · Siapkan waktu sekitar satu jam untuk pemasangan. Kamu mengelola akun dan pembaruan sendiri. AI, kalender Google, dan pengingat perlu pengaturan tambahan.</p>
+                <a href="#versi-lengkap">Lihat cara pasang →</a>
+              </article>
+            </div>
+            <details class="pemilih rincian">
+              <summary>Bandingkan fitur satu per satu</summary>
+              <table aria-label="Perbandingan fitur Lamarin Lite dan versi lengkap">
+                <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Lite</th><th scope="col">Versi lengkap</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Mulai pakai</th><td>Langsung buka di browser pribadi. Tanpa akun.</td><td>Siapkan GitHub, Supabase, dan Vercel. Masuk dengan satu email.</td></tr>
+                <tr><th scope="row">Penyimpanan</th><td>Di browser dan perangkat yang kamu pakai.</td><td>Di Supabase milikmu. Data yang sama bisa dibuka dari HP dan laptop.</td></tr>
+                <tr><th scope="row">Tanpa internet</th><td>Bisa membaca dan mengedit setelah Lite siap offline.</td><td>Bisa membaca halaman yang sudah tersimpan. Perubahan perlu internet.</td></tr>
+                <tr><th scope="row">Mencatat lowongan</th><td>Isi sendiri posisi, perusahaan, dan catatan.</td><td>Isi manual atau gunakan Gemini untuk membaca teks dan tautan lowongan.</td></tr>
+                <tr><th scope="row">Status dan statistik</th><td>12 tahap dan ringkasan jumlah lamaran serta tingkat respons.</td><td>Tambah status sendiri, lihat riwayat dan bandingkan respons per sumber.</td></tr>
+                <tr><th scope="row">Jadwal</th><td>Satu jadwal per lamaran, tanpa notifikasi.</td><td>Beberapa jadwal per lamaran. Notifikasi dan Google Calendar bisa diaktifkan.</td></tr>
+                <tr><th scope="row">Pesan dan CV</th><td>Draf pesan follow-up. Tautan CV bisa ditulis di catatan.</td><td>Template pesan dan catatan versi CV yang dikirim ke tiap perusahaan.</td></tr>
+                <tr><th scope="row">Pindah perangkat</th><td>Ekspor JSON lalu pulihkan di Lite tujuan. Keduanya tidak tersinkron otomatis.</td><td>Masuk di perangkat lain dengan akun yang sama.</td></tr>
+                <tr><th scope="row">Ekspor</th><td>CSV untuk spreadsheet dan JSON untuk cadangan Lite.</td><td>CSV untuk daftar lamaran. Belum bisa memulihkan JSON Lite langsung.</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <p class="pengantar"><strong>Mau coba dulu?</strong> Di <a href="lite/?demo=1">demo Lite</a>, perubahan hilang saat halaman dimuat ulang. Di <a href="https://demo-lamarin.vixelcreative.codes">demo versi lengkap</a>, kamu hanya bisa melihat data contoh. Gunakan versi pilihanmu untuk mencatat lamaran sungguhan.</p>
+          </div>
+          <details id="pilih" class="pemilih" hidden>
+            <summary>Bingung pilih yang mana? Jawab tiga pertanyaan</summary>
+            <form id="kuis">
+              <label>Perangkat yang tersedia
+                <select id="perangkat"><option>HP saja</option><option>HP dan komputer</option><option>Komputer saja</option></select>
+              </label>
+              <label>Fitur yang paling kamu butuhkan
+                <select id="butuh"><option>Catatan dan jadwal lokal</option><option>Sinkronisasi HP dan laptop</option><option>Isi otomatis dengan AI</option><option>Notifikasi harian</option><option>Fitur khusus</option></select>
+              </label>
+              <label>Seberapa familier kamu dengan GitHub?
+                <select id="terbiasa"><option>Belum pernah pakai</option><option>Bisa mengikuti panduan sendiri</option></select>
+              </label>
+              <button class="tombol tombol-biru">Lihat saran</button>
+            </form>
+            <div id="rekomendasi" role="status"></div>
+          </details>
+          <article class="pesanan lite">
+            <div>
+              <h3>Lamarin Lite · Gratis</h3>
+              <p>Buka Lite dari browser atau pasang di hosting sendiri. Untuk berpindah alamat, ekspor JSON dulu. Cadangan ini hanya bisa dipulihkan di Lite.</p>
+              <p><a href="lamarin-lite.zip" download>Unduh ZIP untuk hosting sendiri</a> · <a href="panduan/#lite">Panduan Lite</a></p>
+            </div>
+            <a class="tombol tombol-lime" href="lite/">Buka Lite</a>
+          </article>
+          <h3 id="versi-lengkap" class="lengkap">Pasang versi lengkap</h3>
           <div class="kartu-pilihan" data-susun>
             <article class="kartu muncul">
               <h3>Pasang sendiri</h3>
@@ -419,27 +479,27 @@
             </details>
             <details class="muncul">
               <summary>Di mana data lamaranku disimpan?</summary>
-              <p>Di database Supabase milikmu sendiri. Hanya email yang kamu izinkan yang bisa masuk, dan tim Lamarin tidak punya akses ke datamu.</p>
+              <p>Lite menyimpan data di browser pada perangkat ini. Siapa pun yang memakai profil browser yang sama bisa membukanya. Versi lengkap menyimpan data di Supabase milikmu dengan akses satu email.</p>
             </details>
             <details class="muncul">
               <summary>Apakah Lamarin aplikasi native?</summary>
-              <p>Bukan. Lamarin adalah PWA yang dipasang dari browser ke layar utama ponsel, lengkap dengan notifikasi. Untuk versi baru, cek panduan pembaruan sebelum memilih Sync fork di GitHub. Setelah Vercel selesai memasang ulang, ketuk Perbarui di HP.</p>
+              <p>Kedua versi adalah aplikasi web. Kamu bisa membukanya di browser atau menambahkannya ke layar utama HP.</p>
             </details>
             <details class="muncul">
               <summary>Apakah harus pakai AI?</summary>
-              <p>Tidak. Fitur isi otomatis dari link atau teks lowongan hanya aktif kalau kamu memasang kunci Gemini sendiri. Tanpa itu, kamu tetap bisa mengisi data secara manual.</p>
+              <p>Tidak. Lite memakai pengisian manual. Di versi lengkap, kamu bisa memilih isi manual atau mengaktifkan isi otomatis dengan kunci Gemini milikmu.</p>
             </details>
             <details class="muncul">
               <summary>Bisakah Lamarin mengingatkan jadwal interview?</summary>
-              <p>Bisa, kalau notifikasi diaktifkan saat pasang. Tiap pagi ada ringkasan di HP: lamaran yang perlu follow-up, lowongan yang mau tutup, dan jadwal 36 jam ke depan. Jadwal juga bisa disinkronkan ke Google Calendar.</p>
+              <p>Di versi lengkap, kamu bisa mengaktifkan notifikasi pagi untuk jadwal 36 jam ke depan dan menyinkronkan jadwal ke Google Calendar. Di Lite, buka tab Jadwal untuk melihatnya sendiri.</p>
             </details>
             <details class="muncul">
               <summary>Bisa dipakai bareng teman?</summary>
-              <p>Satu pemasangan untuk satu orang. Kalau temanmu mau pakai, dia pasang Lamarin sendiri di akun Supabase dan Vercel-nya, jadi datanya benar-benar miliknya.</p>
+              <p>Lamarin dirancang untuk satu orang. Temanmu bisa membuka Lite di browser pribadinya atau memasang versi lengkap di akunnya sendiri.</p>
             </details>
             <details class="muncul">
               <summary>Bisa dicoba tanpa daftar?</summary>
-              <p>Bisa. Demo Lamarin hanya bisa dibaca dan berisi data fiktif.</p>
+              <p>Bisa. Di demo Lite, kamu bisa mengubah data fiktif sampai halaman dimuat ulang. Demo versi lengkap hanya bisa dibaca.</p>
             </details>
           </div>
         </div>
@@ -454,6 +514,7 @@
             <p>Aku suka mencoba berbagai aplikasi. Kadang fitur yang kubutuhkan malah nggak ada. Kadang fiturnya banyak sekali, padahal aku cuma ingin mencatat lowongan tanpa mengetik ulang isinya.</p>
             <p>Catatanku sudah digital. Kenapa bagian yang berulang itu nggak sekalian diotomatisasi?</p>
             <p>Akhirnya aku bikin Lamarin. Dengan Gemini, aku bisa menempelkan teks lowongan, mengecek kolom yang terisi, lalu menyimpannya.</p>
+            <p lang="en"><strong>Digitize the mess. Automate the rest.</strong></p>
             <p><a href="https://idanabdll.me">Wildan</a> · Pembuat Lamarin di <a href="https://vixelcreative.codes">Vixel Creative</a></p>
           </div>
           <div class="contoh" id="simulasi">
@@ -497,9 +558,9 @@
         <div class="bungkus">
           <div class="ajakan muncul">
             <h2 id="judul-ajakan">Lihat sendiri dulu, tanpa daftar</h2>
-            <p>Klik Coba demo dan langsung masuk. Datanya contoh dan hanya bisa dilihat.</p>
+            <p>Coba tambah lamaran, ganti tahap, dan buat jadwal di demo Lite. Perubahan hilang saat dimuat ulang.</p>
             <div class="aksi">
-              <a class="tombol tombol-lime tombol-besar" href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a>
+              <a class="tombol tombol-lime tombol-besar" href="lite/?demo=1">Coba demo</a>
               <a class="tombol tombol-garis-terang" href="#cara">Pilih cara pasang</a>
             </div>
           </div>
@@ -517,7 +578,9 @@
           <div>
             <p class="kaki-judul">Aplikasi</p>
             <ul>
-              <li><a href="https://demo-lamarin.vixelcreative.codes" rel="noopener">Coba demo</a></li>
+              <li><a href="lite/?demo=1">Coba demo</a></li>
+              <li><a href="#bandingkan">Bandingkan versi</a></li>
+              <li><a href="lite/">Lamarin Lite</a></li>
               <li><a href="#alat">Alat gratis</a></li>
               <li><a href="#fitur">Fitur</a></li>
               <li><a href="#tampilan">Tampilan</a></li>
@@ -534,6 +597,8 @@
           <div>
             <p class="kaki-judul">Lainnya</p>
             <ul>
+              <li><a href="pembaruan/">Riwayat pembaruan</a></li>
+              <li><a href="pembaruan/#rencana">Rencana fitur</a></li>
               <li><a href="#cerita">Cerita Lamarin</a></li>
               <li><a href="#masukan">Usulkan fitur</a></li>
               <li><a href="#faq">FAQ</a></li>

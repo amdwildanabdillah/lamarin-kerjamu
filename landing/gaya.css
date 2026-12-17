@@ -328,3 +328,45 @@ section { padding-block: clamp(4rem, 8vw, 6.5rem); }
   .nav .merek { flex-shrink: 0; font-size: .97rem; }
   .atas-aksi .tombol-kecil { font-size: .8rem; padding-inline: .45rem; }
 }
+
+.lite { border-radius: 22px; background: var(--ink); color: white; padding: clamp(1.3rem, 4vw, 2.3rem); }
+.lite p { max-width: 64ch; color: #dbe5dd; }
+.lite p a, .lite a:focus-visible { color: var(--lime); outline-color: white; }
+.lite .tombol { color: var(--ink); }
+.lengkap { margin-top: 2.5rem; font-size: 1.6rem; }
+.pemilih { margin-top: 1.25rem; background: white; border-radius: 16px; padding: 1.15rem; }
+.pemilih summary { cursor: pointer; font-weight: 700; }
+#kuis { display: grid; gap: 1rem; margin-top: 1rem; }
+#kuis label { min-width: 0; }
+#kuis select { display: block; width: 100%; margin-top: .4rem; padding: .6rem; border-radius: 10px; border: 1px solid var(--line); background: white; color: var(--ink); font: inherit; }
+#kuis button { justify-self: start; cursor: pointer; font-family: var(--teks); }
+#rekomendasi:not(:empty) { margin-top: 1rem; padding: 1rem; background: var(--paper); border-radius: 12px; }
+#rekomendasi a { display: inline-block; margin-top: .6rem; font-weight: 700; color: #09662d; }
+@media (min-width: 900px) { #kuis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Perbandingan versi */
+.beda { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.beda article { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.15rem, 3vw, 2rem); border-radius: 22px; background: white; border: 1px solid var(--line); }
+.beda article:first-child { background: #e1f2d8; border-color: #bad8ad; }
+.beda h3 { font-size: 1.55rem; }
+.beda p { color: var(--muted); }
+.beda strong { color: var(--ink); }
+#bandingkan a { color: #09662d; font-weight: 700; text-underline-offset: .2em; }
+.beda a { margin-top: auto; align-self: start; }
+.rincian table { width: 100%; table-layout: fixed; text-align: left; border-collapse: collapse; margin-top: 1rem; overflow-wrap: anywhere; }
+.rincian th, .rincian td { padding: .8rem; vertical-align: top; border-top: 1px solid var(--line); }
+.rincian td { color: var(--muted); }
+.rincian th:first-child { width: 22%; }
+.rincian thead { background: var(--ink); color: white; }
+@media (min-width: 760px) { .beda { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .rincian { padding: 1rem; }
+  .rincian table { font-size: .9rem; }
+  .rincian th, .rincian td { padding: .65rem .4rem; }
+  .rincian table, .rincian thead, .rincian tbody { display: block; }
+  .rincian tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rincian thead { position: sticky; top: 5rem; }
+  .rincian thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .rincian tbody th:first-child { grid-column: 1 / -1; width: auto; background: var(--paper); }
+  .rincian td { border-top: 0; }
+}
