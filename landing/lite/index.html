@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092817">
+  <meta name="description" content="Catat lamaran dan jadwal wawancara tanpa akun. Lamarin Lite menyimpan data di browser dan menyediakan cadangan JSON serta ekspor CSV.">
+  <title>Lamarin Lite · Catatan lamaran di perangkatmu</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="lite.css">
+  <script src="lite.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="baris">
+      <h1><img src="icon-192.png" alt="" width="36" height="36">Lamarin <span id="mode">Lite</span></h1>
+      <button id="tambah" disabled>+ Tambah lamaran</button>
+    </div>
+    <div id="demo" hidden>
+      <p>Coba ubah tahap, buat jadwal, atau tambah lamaran fiktif. Perubahan hilang saat halaman dimuat ulang. Jangan masukkan data pribadi.</p>
+      <div class="aksi">
+        <button id="reset">Ulangi demo</button>
+        <a href="./">Mulai pakai Lite</a>
+        <a href="https://lamarin.vixelcreative.codes/#cara">Pilih cara pasang</a>
+      </div>
+    </div>
+    <div id="lokal" hidden>
+      <p>Tersimpan di browser ini saja. Buat cadangan sebelum pindah perangkat atau menghapus data browser. Hindari mode privat dan komputer bersama.</p>
+      <details>
+        <summary>Cadangan dan pemasangan</summary>
+        <p>Ekspor JSON untuk menyimpan seluruh catatan. Pulihkan berkas itu di Lite, atau gunakan CSV untuk membaca data di spreadsheet. Simpan berkas pribadi ini di tempat aman.</p>
+        <div class="aksi">
+          <button id="cadang">Ekspor JSON</button><button id="csv">Ekspor CSV</button>
+          <button id="pulihkan">Pulihkan JSON</button><input type="file" accept=".json,application/json" id="file" hidden>
+        </div>
+        <p>Untuk memasang, pilih Tambahkan ke layar utama di menu Chrome atau Bagikan di Safari. Buka dari ikon dan cek datamu. Jika kosong, pulihkan cadangan dari browser awal.</p>
+        <p id="offline"></p>
+      </details>
+    </div>
+    <noscript>Aktifkan JavaScript untuk mengelola lamaran.</noscript>
+    <p id="info" role="status"></p>
+    <dl>
+      <div><dt>Terkirim</dt><dd id="total">0</dd></div>
+      <div><dt>Aktif</dt><dd id="aktif">0</dd></div>
+      <div><dt>Respons</dt><dd id="persen">0%</dd></div>
+      <div><dt>Diterima</dt><dd id="diterima">0</dd></div>
+    </dl>
+  </header>
+  <main>
+    <div class="baris">
+      <h2>Lamaranmu</h2>
+      <nav aria-label="Tampilan">
+        <button aria-pressed="true" id="daftar">Daftar</button>
+        <button aria-pressed="false" id="agenda">Jadwal</button>
+      </nav>
+    </div>
+    <div class="cari">
+      <input type="search" aria-label="Cari perusahaan atau posisi" placeholder="Cari perusahaan atau posisi" id="cari">
+      <select id="filter" aria-label="Saring tahap"><option value="">Semua tahap</option></select>
+    </div>
+    <p id="kosong"></p>
+    <div id="kartu"></div>
+    <p class="kecil">Respons dihitung dari lamaran terkirim yang kini berada di tahap Dihubungi HR hingga Diterima. Jadwal memakai waktu setempat tanpa notifikasi.</p>
+    <a href="https://lamarin.vixelcreative.codes/#cara">Lihat versi dengan sinkronisasi antarperangkat ↗</a>
+  </main>
+  <template id="item">
+    <article>
+      <div class="judul"><span class="ikon"></span><div><h3></h3><p class="perusahaan"></p></div></div>
+      <select aria-label="Ubah tahap"></select>
+      <p class="waktu"></p>
+      <p class="catatan"></p>
+      <div class="aksi">
+        <button class="ubah">Edit</button>
+        <button class="pesan">Pesan HR</button>
+        <button class="hapus">Hapus</button>
+      </div>
+    </article>
+  </template>
+  <dialog id="editor" aria-labelledby="judul-edit">
+    <form id="form">
+      <h2 id="judul-edit">Tambah lamaran</h2>
+      <label>Perusahaan<input id="perusahaan" required maxlength="120" autofocus></label>
+      <label>Posisi<input id="posisi" required maxlength="120"></label>
+      <label>Tahap<select id="tahap"></select></label>
+      <label>Tanggal melamar<input id="tanggal" type="date"></label>
+      <label>Jadwal tes atau wawancara<input id="jadwal" type="datetime-local"></label>
+      <label>Catatan<textarea placeholder="Lokasi, tautan, gaji atau pengingat" id="catatan" maxlength="2000" rows="3"></textarea></label>
+      <div class="aksi"><button type="submit" class="utama">Simpan</button><button type="button" id="batal">Batal</button></div>
+    </form>
+  </dialog>
+  <dialog id="draf" aria-labelledby="judul-draf">
+    <h2 id="judul-draf">Tindak lanjut ke HR</h2>
+    <label>Sesuaikan sebelum menyalin<textarea id="isi-pesan" rows="8"></textarea></label>
+    <p id="salinan" role="status">Pesan ini tidak dikirim otomatis.</p>
+    <div class="aksi"><button class="utama" id="salin">Salin pesan</button><button id="tutup">Tutup</button></div>
+  </dialog>
+</body>
+</html>
