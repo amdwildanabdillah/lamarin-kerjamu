@@ -14,3 +14,12 @@ OUT=supabase/setup.sql
   done
 } > "$OUT"
 echo "Ditulis: $OUT ($(wc -l < "$OUT") baris, $(ls supabase/migrations/*.sql | wc -l) migrasi)"
+
+# Situs statis hanya menerbitkan folder landing. Sertakan SQL tanpa memerlukan build atau akses GitHub.
+node - "$OUT" <<'NODE'
+const fs = require('node:fs')
+const sql = fs.readFileSync(process.argv[2], 'utf8')
+fs.writeFileSync('landing/panduan/setup.js',
+  '// Dibuat oleh scripts/gabung-sql.sh dari supabase/setup.sql. Jangan edit manual.\n' +
+  'window.lamarinSetup = ' + JSON.stringify(sql) + '\n')
+NODE
