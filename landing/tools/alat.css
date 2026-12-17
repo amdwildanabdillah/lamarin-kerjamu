@@ -20,7 +20,7 @@ button { font: inherit; font-weight: 700; cursor: pointer; }
 .ulang { background: transparent; color: var(--ink); text-decoration: underline; border: 0; min-height: 44px; }
 .salin { border: 0; border-radius: 12px; background: var(--lime); color: var(--ink); padding: .7rem 1rem; margin-top: .75rem; }
 small { display: block; color: var(--muted); margin-top: 1rem; }
-#persen { display: block; font: 700 clamp(4rem, 10vw, 7rem) var(--judul); margin-top: 1rem; }
+#persen { display: block; font: 700 clamp(4rem, 10vw, 7rem) var(--teks); margin-top: 1rem; }
 .lanjut, footer { justify-content: space-between; align-items: center; }
 .lanjut { background: #d5e9d8; }
 .lanjut p { margin-top: .5rem; }
