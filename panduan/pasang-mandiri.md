@@ -81,3 +81,18 @@ Fitur opsional (isi otomatis, login Google, Google Calendar, notifikasi) ada di 
 
 ## Memperbarui ke versi baru
 Ambil perubahan terbaru dari repo asli ke fork-mu (tombol **Sync fork** di GitHub). Vercel otomatis memasang ulang. Kalau ada berkas baru di `supabase/migrations/`, jalankan isinya di SQL Editor berurutan.
+
+### Pembaruan "satu email" (migrasi `0008_satu_email.sql`)
+Mulai versi ini, satu pemasangan Lamarin hanya untuk **satu email**. Kalau `ALLOWED_EMAIL` kosong atau berisi lebih dari satu email, **semua login ditolak**. Lakukan ini **sebelum** menekan Sync fork:
+
+1. **Kalau ada orang lain yang ikut memakai Lamarin-mu**, minta dia mengunduh daftar lamarannya dulu (**Lainnya > Ekspor CSV**). Setelah pembaruan, akunnya tidak bisa masuk lagi. Dia bisa memasang Lamarin sendiri.
+2. Di **Vercel > Settings > Environment Variables**, pastikan `ALLOWED_EMAIL` berisi **satu email saja** (emailmu), tanpa koma.
+3. Di Supabase **SQL Editor**, jalankan isi [`supabase/migrations/0008_satu_email.sql`](../supabase/migrations/0008_satu_email.sql).
+   Kalau muncul pesan bahwa `private.allowed_emails` berisi lebih dari satu email pemilik, sisakan emailmu saja, lalu jalankan berkas itu lagi:
+   ```sql
+   delete from private.allowed_emails where lower(email) <> lower('emailmu@gmail.com') and not demo;
+   ```
+4. **Sync fork**, lalu tunggu Vercel selesai memasang ulang.
+5. Masuk seperti biasa. Kalau ditolak, cek lagi bahwa email di `ALLOWED_EMAIL` dan di `private.allowed_emails` sama persis.
+
+Kalau kamu juga menjalankan deploy demo, `ALLOWED_EMAIL` di project demo diisi email demo (lihat [`demo.md`](demo.md)).

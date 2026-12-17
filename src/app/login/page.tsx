@@ -2,6 +2,7 @@ import { BrandMark } from "@/components/brand";
 import { GoogleButton } from "./google-button";
 import { LoginForm } from "./login-form";
 import { DemoButton } from "./demo-button";
+import { allowedEmail } from "@/lib/allowed-email";
 import { isDemoDeploy } from "@/lib/demo";
 
 const ERRORS: Record<string, string> = {
@@ -13,6 +14,9 @@ const ERRORS: Record<string, string> = {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
+  const message = allowedEmail() === null
+    ? 'Pemasangan Lamarin belum lengkap. Isi ALLOWED_EMAIL dengan tepat satu email. Lihat bagian "Kalau macet" di README.'
+    : error && (ERRORS[error] ?? "Login gagal. Coba lagi.");
   return (
     <main className="flex min-h-dvh flex-col bg-[radial-gradient(70%_40%_at_50%_0%,rgb(48_209_88/0.14),transparent)] px-5 pb-safe pt-safe">
       {/* Merek di atas, formulir di bawah dalam jangkauan ibu jari */}
@@ -23,9 +27,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </div>
 
       <div className="mx-auto w-full max-w-sm space-y-3 pb-8 pt-6">
-        {error ? (
+        {message ? (
           <p role="alert" className="rounded-2xl bg-destructive/15 px-4 py-3 text-center text-[13px] text-destructive">
-            {ERRORS[error] ?? "Login gagal. Coba lagi."}
+            {message}
           </p>
         ) : null}
         {isDemoDeploy ? (

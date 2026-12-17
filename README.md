@@ -116,6 +116,9 @@ Langkah rinci tiap fitur opsional ada di [`panduan/opsional.md`](panduan/opsiona
 
 </details>
 
+### Sudah memasang versi lama?
+Versi terbaru membatasi satu pemasangan ke **satu email**. Sebelum menekan Sync fork, isi `ALLOWED_EMAIL` di Vercel dengan satu email saja, lalu jalankan migrasi `0008_satu_email.sql`. Langkahnya ada di [`panduan/pasang-mandiri.md`](panduan/pasang-mandiri.md#pembaruan-satu-email-migrasi-0008_satu_emailsql).
+
 ## Kalau macet
 - **Tidak bisa masuk:** pastikan emailmu ada di `private.allowed_emails` dan di `ALLOWED_EMAIL`. Tulisannya harus sama persis, dan `ALLOWED_EMAIL` hanya boleh berisi satu email. Kalau kosong atau berisi lebih dari satu, semua login ditolak.
 - **Login Google kembali ke halaman login atau `localhost`:** alamat aplikasimu belum ada di *Redirect URLs* Supabase (langkah 7).
