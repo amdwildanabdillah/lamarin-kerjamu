@@ -46,6 +46,7 @@
             <small id="lokal">Centang disimpan di browser ini.</small>
           </div>
           <nav aria-label="Daftar isi">
+            <a href="#lite">Pemasangan Lite</a>
             <a href="#akun">01 · Akun dan salinan</a>
             <a href="#supabase">02 · Penyimpanan data</a>
             <a href="#login">03 · Email dan sandi</a>
@@ -66,6 +67,18 @@
         </div>
       </aside>
       <div class="materi">
+        <section id="lite">
+          <p class="label">Pilihan satu perangkat</p>
+          <h2>Mulai tanpa akun dengan Lite</h2>
+          <p><a href="../lite/">Buka Lamarin Lite</a> di browser pribadi. Tekan <b>+ Tambah lamaran</b>. Data tersimpan di browser ini saja. Akses tidak dilindungi login. Gunakan kunci layar di perangkatmu.</p>
+          <ol>
+            <li>Gunakan <a href="#hp">menu pemasangan di HP</a> lalu buka dari ikon. Di <b>Cadangan dan pemasangan</b>, tunggu pemberitahuan bahwa Lite siap offline.</li>
+            <li>Tekan <b>Ekspor JSON</b> secara berkala. Jika berganti browser, alamat, atau perangkat, pilih <b>Pulihkan JSON</b> di Lite tujuan. Cadangkan data tujuan dahulu karena pemulihan mengganti isinya.</li>
+            <li>Untuk hosting sendiri, <a href="../lamarin-lite.zip" download>unduh Lite</a>, ekstrak ZIP dan unggah seluruh isinya ke hosting statis dengan HTTPS. Pastikan <code>index.html</code> ada di folder utama. Tidak perlu build atau Supabase.</li>
+          </ol>
+          <p>Lite tidak menyinkronkan data otomatis. Cadangan JSON hanya untuk Lite. Untuk Google Sheets, impor <a href="../template/lamaran.csv" download>template CSV</a> atau hasil Ekspor CSV lewat menu File → Impor di spreadsheet kosong.</p>
+          <p>Ingin sinkronisasi dan fitur AI? Lanjutkan ke tujuh langkah versi lengkap berikut.</p>
+        </section>
         <section id="akun" data-langkah>
           <p class="label">01 / 07</p>
           <h2>Salin Lamarin ke akunmu</h2>
@@ -172,17 +185,17 @@
             <li>Simpan. Buka alamat utama aplikasi dan masuk dengan email serta sandi dari langkah 3.</li>
             <li>Ketuk <b>+ → Tambah lamaran</b>. Pilih <b>Isi manual saja</b>, masukkan satu lamaran contoh, ketuk <b>Simpan lamaran</b>, lalu muat ulang halaman.</li>
           </ol>
-          <p class="cek">Lamaran tetap ada setelah halaman dimuat ulang. Kalau gagal menyimpan, periksa <a href="#izin">izin tabel</a>.</p>
+          <p class="cek">Lamaran tetap ada setelah halaman dimuat ulang. Di <b>Lainnya → Cek pemasangan</b>, periksa akses 13 tabel dan kelengkapan pengaturan opsional. Kalau gagal menyimpan, periksa <a href="#izin">izin tabel</a>.</p>
         </section>
         <section id="hp" data-langkah>
           <p class="label">07 / 07</p>
           <h2>Tambahkan ke layar utama HP</h2>
-          <p>Buka alamat Production dari langkah 5 langsung di browser HP. Masuk dengan akun yang sama.</p>
+          <p>Untuk Lite buka alamat Lite milikmu. Untuk versi lengkap buka alamat Production dari langkah 5 langsung di browser HP dan masuk dengan akun yang sama.</p>
           <ul>
             <li><b>Android, Chrome</b> · Buka menu ⋮, pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>, lalu konfirmasi.</li>
             <li><b>iPhone, Safari</b> · Ketuk <b>Bagikan → Tambahkan ke Layar Utama</b>. Aktifkan <b>Buka sebagai App Web</b> jika tersedia, lalu ketuk <b>Tambah</b>.</li>
           </ul>
-          <p class="cek">Buka ikon Lamarin. Pastikan lamaran contoh tadi terlihat. Kamu sudah bisa memakai aplikasi tanpa fitur tambahan. Gunakan koneksi internet untuk menyimpan perubahan.</p>
+          <p class="cek">Buka ikon Lamarin. Di versi lengkap, pastikan lamaran contoh tadi terlihat dan gunakan internet untuk menyimpan perubahan. Di Lite, data mengikuti browser dan perangkat yang kamu pakai.</p>
         </section>
         <section id="tambahan" class="gelap">
           <p class="label">Opsional</p>

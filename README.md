@@ -5,13 +5,34 @@
 ![Bisa dipasang di HP (PWA)](https://img.shields.io/badge/aplikasi-PWA-5a0fc8?style=flat-square)
 ![Gratis di Vercel Hobby](https://img.shields.io/badge/hosting-gratis-black?style=flat-square)
 
-**Lamarin** adalah pelacak lamaran kerja pribadi. Tempel link atau teks lowongan, kolomnya terisi sendiri, lalu pantau semua lamaranmu di satu tempat: tahap, jadwal tes dan interview, pesan ke HR, dan versi CV yang kamu kirim. Dipakai di HP seperti aplikasi biasa.
+**Lamarin** adalah pelacak lamaran kerja pribadi. Catat lamaran, pantau tahap seleksi, dan cek jadwal wawancara. Kedua versi bisa ditambahkan ke layar utama HP.
 
-Semua datamu ada di **project Supabase milikmu sendiri**, bukan di server orang lain. Tidak ada langganan, dan kamu bisa membuka tabelnya kapan saja.
+Pada versi lengkap, data tersimpan di **project Supabase milikmu sendiri**. Tidak ada langganan, dan kamu bisa membuka tabelnya kapan saja.
 
 Gratis dan terbuka (lisensi MIT).
 
-**[Coba demo](https://demo-lamarin.vixelcreative.codes)** (tanpa daftar, hanya bisa dilihat) · **[Pasang sendiri gratis](panduan/pasang-mandiri.md)** · **[Minta bantuan pemasangan](https://lamarin.vixelcreative.codes/#bantuan)** · **[Situs](https://lamarin.vixelcreative.codes)**
+**[Demo Lite interaktif](https://lamarin.vixelcreative.codes/lite/?demo=1)** · **[Demo versi lengkap](https://demo-lamarin.vixelcreative.codes)** (baca-saja) · **[Pasang sendiri gratis](panduan/pasang-mandiri.md)** · **[Minta bantuan pemasangan](https://lamarin.vixelcreative.codes/#bantuan)** · **[Situs](https://lamarin.vixelcreative.codes)**
+
+### Pilih versi
+
+- **[Lite](https://lamarin.vixelcreative.codes/lite/)** cocok kalau kamu ingin langsung mulai di satu perangkat. Gunakan profil browser pribadi karena siapa pun yang membukanya bisa membaca catatanmu. Cadangkan data sebelum menghapus data situs atau berganti HP.
+- **[Versi lengkap](https://lamarin.vixelcreative.codes/panduan/#akun)** cocok kalau kamu bergantian memakai HP dan laptop. Siapkan sekitar satu jam untuk pemasangan mandiri. Kamu mengelola akun dan pembaruan sendiri. Setelah masuk, buka **Lainnya → Cek pemasangan**.
+
+| Kebutuhan | Lite | Versi lengkap |
+|---|---|---|
+| Mulai pakai | Langsung buka di browser pribadi. Tanpa akun. | Siapkan GitHub, Supabase, dan Vercel. Masuk dengan satu email. |
+| Penyimpanan | Di browser dan perangkat yang kamu pakai. | Di Supabase milikmu. Data yang sama bisa dibuka dari HP dan laptop. |
+| Tanpa internet | Bisa membaca dan mengedit setelah Lite siap offline. | Bisa membaca halaman yang sudah tersimpan. Perubahan perlu internet. |
+| Mencatat lowongan | Isi sendiri posisi, perusahaan, dan catatan. | Isi manual atau gunakan Gemini untuk membaca teks dan tautan lowongan. |
+| Status dan statistik | 12 tahap dan ringkasan jumlah lamaran serta tingkat respons. | Tambah status sendiri, lihat riwayat dan bandingkan respons per sumber. |
+| Jadwal | Satu jadwal per lamaran, tanpa notifikasi. | Beberapa jadwal per lamaran. Notifikasi dan Google Calendar bisa diaktifkan. |
+| Pesan dan CV | Draf pesan follow-up. Tautan CV bisa ditulis di catatan. | Template pesan dan catatan versi CV yang dikirim ke tiap perusahaan. |
+| Pindah perangkat | Ekspor JSON lalu pulihkan di Lite tujuan. Keduanya tidak tersinkron otomatis. | Masuk di perangkat lain dengan akun yang sama. |
+| Ekspor | CSV untuk spreadsheet dan JSON untuk cadangan Lite. | CSV untuk daftar lamaran. Belum bisa memulihkan JSON Lite langsung. |
+
+**Demo hanya untuk mencoba.** Demo Lite kembali ke data contoh saat halaman dimuat ulang. Demo versi lengkap hanya bisa dibaca. Jangan masukkan data pribadi ke demo.
+
+Untuk hosting Lite mandiri, ekstrak [lamarin-lite.zip](landing/lamarin-lite.zip) di hosting statis HTTPS. Untuk melihat fitur yang sedang dipertimbangkan, buka [riwayat dan rencana](https://lamarin.vixelcreative.codes/pembaruan/). Bagian selanjutnya membahas versi lengkap.
 
 <table>
   <tr>
@@ -131,6 +152,8 @@ Versi terbaru membatasi satu pemasangan ke **satu email**. Sebelum menekan Sync 
 Masih buntu? Buka [Issues](../../issues) di repo ini. Sebutkan langkah mana yang macet dan apa yang tampil di layar. Jangan menyertakan kunci, sandi, atau data lamaranmu.
 
 ## Untuk pengembang
+- Demo interaktif memakai halaman Lite dengan `?demo=1`. Data fiktif hanya ada di memori halaman. Demo Supabase tetap baca-saja.
+- Uji Lite memakai `node scripts/uji-lite.mjs`. Gunakan `CHROME_PATH` jika Chrome tidak ada di `/usr/bin/google-chrome`. Setelah mengubah aset, naikkan versi cache di `landing/lite/sw.js` lalu jalankan `bash scripts/paket-lite.sh` (perlu zip).
 - Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui (Radix) · Supabase (Postgres, Auth, Realtime) · Gemini API.
 - `npm run dev`, `npm run lint`, `npm run build`.
 - Data contoh dan screenshot: `npm run demo:isi` mengisi akun demo dengan data fiktif, lalu `npm run demo:foto` mengambil gambar di `panduan/gambar/` (langkahnya ada di komentar atas `scripts/ambil-screenshot.mjs`).

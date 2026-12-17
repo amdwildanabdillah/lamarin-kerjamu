@@ -2,6 +2,15 @@
 
 > Lamarin adalah aplikasi web gratis dan open source (MIT) untuk mencatat dan memantau lamaran kerja pribadi. Proyek pribadi Wildan (amdwildanabdillah), dibuat di Vixel Creative. Bukan situs lowongan kerja.
 
+## Memilih versi
+
+- Bandingkan fitur dan keterbatasan: https://lamarin.vixelcreative.codes/#bandingkan
+- Lite cocok untuk satu browser pribadi tanpa login. Setelah siap offline, data bisa diubah tanpa internet. Jika data situs dihapus atau perangkat hilang, pemulihan memerlukan cadangan JSON Lite.
+- Versi lengkap perlu pemasangan dan login, bisa diakses dari beberapa perangkat, dan memerlukan internet untuk menyimpan perubahan. Belum ada impor langsung JSON Lite ke versi lengkap.
+- Demo Lite kembali ke data fiktif saat dimuat ulang. Demo versi lengkap hanya untuk dilihat.
+
+## Versi lengkap
+
 - Mencatat tahap lamaran, dari belum dilamar sampai diterima, dengan status yang bisa diatur sendiri.
 - Menyimpan jadwal tes dan interview, catatan lamaran, dan kontak rekruter (nama, peran, WhatsApp, email).
 - Menyimpan link Google Drive tiap versi CV, portofolio, dan sertifikat, lalu melampirkannya ke lamaran.
@@ -29,3 +38,11 @@
 - Tingkat respons: https://lamarin.vixelcreative.codes/tools/kalkulator-respons/
 
 Cerita pembuat dan usulan fitur melalui WhatsApp: https://lamarin.vixelcreative.codes/#cerita
+
+## Lite dan demo interaktif
+
+- Lite menyimpan lamaran, satu jadwal per lamaran, dan catatan di IndexedDB pada browser pengguna. Cadangan JSON khusus Lite dan ekspor CSV tersedia. Tidak ada sinkronisasi otomatis.
+- Lite: https://lamarin.vixelcreative.codes/lite/
+- Demo Lite sementara tanpa akun: https://lamarin.vixelcreative.codes/lite/?demo=1
+- Agenda kalender: https://lamarin.vixelcreative.codes/tools/jadwal/
+- Riwayat dan rencana fitur: https://lamarin.vixelcreative.codes/pembaruan/
