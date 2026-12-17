@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator tingkat respons lamaran kerja gratis | Lamarin</title>
+  <meta name="description" content="Hitung persentase lamaran yang mendapat tanggapan rekruter. Gunakan angka dari periode yang sama dan hitung setiap lamaran sekali.">
+  <link rel="canonical" href="https://lamarin.vixelcreative.codes/tools/kalkulator-respons/">
+  <link rel="icon" href="../../img/icon.svg">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="stylesheet" href="../../gaya.css">
+  <link rel="stylesheet" href="../alat.css">
+  <script src="../alat.js" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Utama">
+    <div class="nav-pil">
+      <a class="merek" href="../../"><img src="../../img/icon.svg" width="34" height="34" alt="">Lamarin</a>
+      <div class="atas-aksi"><a class="tombol tombol-kecil tombol-lime" href="../../#alat">Semua alat</a></div>
+    </div>
+  </nav>
+  <main class="bungkus">
+    <p class="label">Gratis · Tanpa daftar</p>
+    <h1>Tingkat respons</h1>
+    <p class="pengantar">Hitung persentase lamaran yang mendapat tanggapan rekruter. Gunakan angka dari periode yang sama dan hitung setiap lamaran sekali.</p>
+    <noscript>Aktifkan JavaScript untuk memakai alat ini.</noscript>
+    <form id="alat-kerja" autocomplete="off">
+      <div class="isian">
+        <h2>Data lamaran</h2>
+        <div class="kolom">
+          <label for="kirim">Lamaran yang sudah dikirim</label>
+          <input id="kirim" placeholder="20" type="number" inputmode="numeric" min="1" step="1" required>
+          <label for="balas">Lamaran yang mendapat respons</label>
+          <input id="balas" placeholder="5" type="number" inputmode="numeric" min="0" step="1" required>
+        </div>
+        <div class="aksi">
+          <button class="tombol tombol-biru" type="submit">Hitung respons</button>
+          <button class="ulang" type="reset">Kosongkan</button>
+        </div>
+        <small>Isian diproses di browser ini. Lamarin tidak menyimpan atau mengirim isianmu.</small>
+      </div>
+      <div class="hasil" tabindex="-1">
+        <h2>Tingkat respons</h2>
+        <div class="kolom">
+          <output id="persen" aria-live="polite">…</output>
+          <p id="ringkas">Jumlah lamaran yang mendapat respons dibagi lamaran terkirim, lalu dikali 100%. Hasil dibulatkan ke persen terdekat.</p>
+        </div>
+        <p>Contoh perhitungan untuk 20 lamaran terkirim dengan 5 tanggapan adalah 5 ÷ 20 × 100 = 25%.</p>
+      </div>
+    </form>
+    <div class="lanjut">
+      <div>
+        <h2>Ingat lamaran mana yang perlu ditindaklanjuti</h2>
+        <p>Catat posisi, jadwal, dan riwayat pesan di Lamarin.</p>
+      </div>
+      <a class="tombol tombol-lime" href="https://demo-lamarin.vixelcreative.codes">Coba demo</a>
+    </div>
+    <footer>
+      <nav aria-label="Alat lainnya">
+        <a href="../lamaran-whatsapp/">Pesan lamaran WhatsApp</a>
+        <a href="../email-lamaran/">Email lamaran</a>
+        <a href="../follow-up-hr/">Follow-up HR</a>
+      </nav>
+      <a href="../../#masukan">Usulkan fitur</a>
+    </footer>
+  </main>
+</body>
+</html>

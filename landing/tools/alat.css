@@ -1,0 +1,28 @@
+main { padding: 7.5rem 0 2rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.8rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+form, .lanjut, footer, footer nav, .aksi { display: flex; flex-wrap: wrap; gap: 1rem; }
+form { margin: 2rem 0 1rem; }
+.isian, .hasil, .lanjut { padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 24px; }
+.isian, .hasil { flex: 1 1 23rem; min-width: 0; }
+.isian { background: white; }
+.hasil { background: var(--ink); color: white; scroll-margin-top: 1rem; }
+.hasil h2, .hasil small { color: var(--lime); }
+.hasil p { color: #c7d8cb; margin-top: 1.25rem; }
+.kolom label { display: block; margin: 1rem 0 .3rem; font-weight: 700; }
+input, select, textarea { display: block; font: inherit; width: 100%; min-width: 0; color: var(--ink); background: white; border: 1px solid #94a89a; border-radius: 12px; padding: .65rem .8rem; }
+textarea { resize: vertical; }
+.hasil input, .hasil textarea { background: #192820; color: white; border-color: #52675b; }
+.hasil textarea::placeholder { color: #c7d8cb; }
+.hasil :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+button { font: inherit; font-weight: 700; cursor: pointer; }
+.aksi { margin-top: 1.5rem; }
+.ulang { background: transparent; color: var(--ink); text-decoration: underline; border: 0; min-height: 44px; }
+.salin { border: 0; border-radius: 12px; background: var(--lime); color: var(--ink); padding: .7rem 1rem; margin-top: .75rem; }
+small { display: block; color: var(--muted); margin-top: 1rem; }
+#persen { display: block; font: 700 clamp(4rem, 10vw, 7rem) var(--judul); margin-top: 1rem; }
+.lanjut, footer { justify-content: space-between; align-items: center; }
+.lanjut { background: #d5e9d8; }
+.lanjut p { margin-top: .5rem; }
+footer { padding: 2rem .25rem; }
+footer a { color: #09662d; font-weight: 700; }
