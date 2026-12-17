@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Rekap lokal · Lamarin</title>
+<style>
+  body { max-width: 860px; padding: 1rem; margin: auto; background: #edf4ee; color: #102019; font: 1rem/1.6 system-ui; }
+  form, section { padding: 1.25rem; border-radius: 18px; margin: 1rem 0; background: white; }
+  form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); }
+  label { display:grid; gap: .4rem; }
+  input,select,button { min-width: 0; font: inherit; padding: .6rem; border-radius: 10px; border: 1px solid #bbcbbf; }
+  button { cursor: pointer; background: #092817; color: white; }
+  section { overflow: auto; }
+  table { width: 100%; text-align: left; border-collapse: collapse; }
+  th,td { padding: .65rem; border-bottom: 1px solid #dae4dd; white-space: nowrap; }
+</style>
+<h1>Rekap bisnis Lamarin</h1>
+<p>Masukkan jumlah calon pelanggan unik per bulan dan layanan. Hitung yang jadi pelanggan dari kelompok yang sama. Simpan lagi untuk memperbarui angkanya. Data hanya ada di browser ini. Unduh CSV secara rutin dan simpan di luar repo.</p>
+<form autocomplete="off">
+  <label>Bulan chat pertama<input type="month" id="bulan" required pattern="[0-9]{4}-(0[1-9]|1[0-2])"></label>
+  <label>Layanan<select id="layanan"><option>Pemasangan</option><option>Kustomisasi</option></select></label>
+  <label>Calon pelanggan<input type="number" min="0" max="9999999" id="chat" required></label>
+  <label>Jadi pelanggan<input type="number" min="0" max="9999999" id="jadi" required></label>
+  <label>Total diterima (Rp)<input type="number" min="0" max="999999999999" id="bayar" required></label>
+  <button>Simpan rekap</button>
+</form>
+<p id="info" role="status"></p>
+<section>
+  <strong id="total"></strong>
+  <table>
+    <thead><tr><th>Bulan</th><th>Layanan</th><th>Chat</th><th>Jadi</th><th>Konversi</th><th>Diterima</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<button type="button" id="unduh">Unduh CSV</button>
+<script>
+const form = document.querySelector('form')
+const { bulan, layanan, chat, jadi, bayar } = form.elements
+const info = document.querySelector('#info')
+const kunci = 'lamarin:rekap:1'
+const rupiah = angka => 'Rp' + angka.toLocaleString('id-ID')
+const persen = (n, m) => m ? (n / m * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%' : 'Belum ada'
+let data = []
+try {
+  data = JSON.parse(localStorage.getItem(kunci) || '[]')
+} catch {
+  info.textContent = 'Rekap lama tidak bisa dibaca. Periksa izin penyimpanan browser.'
+  form.querySelector('button').disabled = true
+}
+function tampil() {
+  let masuk = 0, selesai = 0, nilai = 0
+  const daftar = document.querySelector('tbody')
+  daftar.replaceChildren()
+  for (const x of data) {
+    const row = daftar.insertRow()
+    for (const isi of [x.bulan,x.layanan,x.chat,x.jadi,persen(x.jadi,x.chat),rupiah(x.bayar)]) row.insertCell().textContent = isi
+    masuk += x.chat
+    selesai += x.jadi
+    nilai += x.bayar
+  }
+  document.querySelector('#total').textContent = 'Semua periode · ' + selesai + ' dari ' + masuk + ' · ' + persen(selesai,masuk) + ' · ' + rupiah(nilai)
+}
+function cocok(x) { return x.bulan === bulan.value && x.layanan === layanan.value }
+function pilih() {
+  const x = data.find(cocok)
+  chat.value = x?.chat ?? ''
+  jadi.value = x?.jadi ?? ''
+  bayar.value = x?.bayar ?? ''
+}
+bulan.value = new Date().toLocaleDateString('sv-SE').slice(0,7)
+bulan.onchange = layanan.onchange = pilih
+form.onsubmit = e => {
+  e.preventDefault()
+  if (+jadi.value > +chat.value || (+bayar.value && !+jadi.value)) {
+    info.textContent = 'Periksa jumlah pelanggan dan nilai pembayaran.'
+    return
+  }
+  const baru = {bulan:bulan.value, layanan:layanan.value, chat:+chat.value, jadi:+jadi.value, bayar:+bayar.value}
+  const hasil = [baru, ...data.filter(x => !cocok(x))].sort((a,b) => b.bulan.localeCompare(a.bulan))
+  try {
+    localStorage.setItem(kunci,JSON.stringify(hasil))
+    data = hasil
+    tampil()
+    info.textContent = 'Rekap tersimpan di browser ini.'
+  } catch {
+    info.textContent = 'Gagal menyimpan. Periksa izin dan kapasitas penyimpanan.'
+  }
+}
+document.querySelector('#unduh').onclick = () => {
+  const csv = ['bulan,layanan,chat,pelanggan,rupiah',...data.map(x => [x.bulan,x.layanan,x.chat,x.jadi,x.bayar].join(','))].join('\r\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+  a.download = 'rekap-lamarin.csv'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href),30000)
+}
+pilih()
+tampil()
+</script>
+</html>
